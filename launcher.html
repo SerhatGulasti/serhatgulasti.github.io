@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Maamut Launcher + Mosaic · serhat gülaştı.</title>
+<meta name="description" content="Maamut Launcher ve Mosaic: Brain'e açılan Android ana ekranım ve bir kere tarif edilip her ekranda çizilen applet motoru.">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@900&family=Dela+Gothic+One&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Plan: kapağın dili, ama okumak için. Tek sütun, kutu yok; bölümleri mono etiketler ve boşluk ayırır.
+     Hareket yok, dev yazı yalnızca başlıkta ve alıntıda. */
+  --paper:#f1ebdf; --ink:#141210; --red:#e63946; --red-t:#bf2733;
+  --mute:#575149; --rule:rgba(20,18,16,.18); --ghost:rgba(20,18,16,.06);
+  --b1:#e63946; --b2:#f08a24; --b3:#f2c230; --b4:#3a9d5d; --b5:#2b6cb0; --b6:#6b4c9a;
+  --cyan:rgba(0,168,220,.42); --mag:rgba(230,57,70,.5);
+  --f-disp:'Sofia Sans Extra Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;
+  --f-kana:'Dela Gothic One','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif;
+  --f-mono:'IBM Plex Mono','IBM Plex Sans JP',ui-monospace,Menlo,Consolas,monospace;
+  --f-body:'IBM Plex Sans','IBM Plex Sans JP',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --gut:clamp(20px,6vw,112px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#141210; --ink:#f1ebdf; --red-t:#f25c68; --mute:#b9b0a1; --rule:rgba(241,235,223,.2); --ghost:rgba(241,235,223,.06);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141210; --ink:#f1ebdf; --red-t:#f25c68; --mute:#b9b0a1; --rule:rgba(241,235,223,.2); --ghost:rgba(241,235,223,.06);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--red);color:#f1ebdf}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red-t);outline-offset:4px}
+h1,h2,p,figure,blockquote,dl,dd,ul{margin:0}
+img{max-width:100%;height:auto;display:block}
+
+.band{height:10px;background:linear-gradient(to right,var(--b1) 0 16.667%,var(--b2) 0 33.333%,var(--b3) 0 50%,var(--b4) 0 66.667%,var(--b5) 0 83.333%,var(--b6) 0)}
+.mono,.lab{font:500 12px/1.5 var(--f-mono);letter-spacing:.18em;text-transform:uppercase}
+.mono{color:var(--mute);font-weight:400}
+.lab{color:var(--red-t)}
+.dot{color:var(--red)}
+
+.top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 24px;padding:20px var(--gut)}
+.top a{text-decoration:none}
+.top a:hover{color:var(--red-t)}
+
+main{padding:0 var(--gut)}
+.wrap{max-width:1180px;margin:0 auto}
+.col{max-width:65ch}
+
+/* ---------- başlık ---------- */
+.hero{position:relative;padding:clamp(40px,10vh,120px) 0 clamp(56px,10vh,112px);overflow:hidden;overflow:clip}
+.ghost{position:absolute;right:-2vw;top:-4vh;font:900 clamp(220px,44vw,620px)/.78 var(--f-disp);color:var(--ghost);pointer-events:none;user-select:none;z-index:-1}
+.kana{position:absolute;right:clamp(0px,3vw,48px);top:clamp(32px,9vh,110px);writing-mode:vertical-rl;font:400 clamp(44px,7vw,104px)/1 var(--f-kana);color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--ink) 45%,transparent);pointer-events:none;user-select:none}
+h1{font:900 clamp(72px,15vw,232px)/.8 var(--f-disp);letter-spacing:-.01em;margin:20px 0 clamp(28px,5vh,48px);text-shadow:-2px 0 var(--cyan),2px 0 var(--mag);text-wrap:balance;padding-right:clamp(48px,9vw,120px)}
+.why{font:500 clamp(20px,2.4vw,30px)/1.35 var(--f-body);max-width:28ch}
+.punch{font:900 clamp(56px,10vw,150px)/.85 var(--f-disp);margin:clamp(12px,2vh,20px) 0 24px}
+
+/* ---------- bölümler ---------- */
+section.s{padding:clamp(56px,9vh,104px) 0;border-top:1px solid var(--rule)}
+h2{font:900 clamp(44px,6.4vw,96px)/.88 var(--f-disp);margin:14px 0 clamp(20px,3vh,32px);text-wrap:balance}
+.col p + p{margin-top:1em}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(32px,5vh,56px);padding:0}
+.stats div{border-top:1px solid var(--rule);padding-top:12px}
+.stats dt{font:900 clamp(56px,8vw,112px)/.85 var(--f-disp);font-variant-numeric:tabular-nums}
+.stats div:last-child dt{color:var(--red)}
+.stats dd{margin-top:8px}
+
+/* ekran görüntüleri: köşe işaretleriyle, kutusuz */
+.shot{position:relative;margin:clamp(32px,5vh,56px) 0 0;padding:14px}
+.shot a{display:block}
+.shot img{width:100%}
+.shot i{position:absolute;width:18px;height:18px;border:0 solid var(--red)}
+.shot .tl{left:0;top:0;border-width:1.5px 0 0 1.5px}
+.shot .tr{right:0;top:0;border-width:1.5px 1.5px 0 0}
+.shot .bl{left:0;bottom:0;border-width:0 0 1.5px 1.5px}
+.shot .br{right:0;bottom:0;border-width:0 1.5px 1.5px 0}
+.letter{display:none}
+.letter{margin-top:clamp(28px,4vh,40px);padding:20px 0 4px;border-top:1.5px solid var(--red);font-size:15.5px;line-height:1.55;max-width:65ch}
+.letter .hd{margin-bottom:14px}
+.letter p + p{margin-top:.8em}
+figcaption{margin-top:14px;max-width:65ch;font-size:15px;line-height:1.5;color:var(--mute)}
+figcaption b{color:var(--ink);font-weight:500}
+
+blockquote{margin:clamp(48px,8vh,88px) 0 0}
+blockquote p{max-width:13em;font:900 clamp(40px,5.6vw,84px)/.92 var(--f-disp);text-wrap:balance}
+blockquote p::before{content:"“";color:var(--red)}
+blockquote p::after{content:"”";color:var(--red)}
+.cite{margin-top:20px;max-width:52ch;font-size:15px;line-height:1.5;color:var(--mute)}
+.after{margin-top:clamp(32px,5vh,48px);font:500 clamp(20px,2.2vw,26px)/1.4 var(--f-body);max-width:32ch}
+
+.parts{list-style:none;padding:0;max-width:80ch}
+.parts li{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:4px 32px;padding:16px 0;border-top:1px solid var(--rule)}
+.parts li:last-child{border-bottom:1px solid var(--rule)}
+.parts .mono{padding-top:4px}
+
+.state{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;margin-bottom:20px}
+.state b{font:900 clamp(28px,3.4vw,44px)/1 var(--f-disp);color:var(--red-t)}
+
+.foot{padding:clamp(48px,8vh,88px) var(--gut) 32px}
+.next{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:16px 32px;padding-bottom:40px}
+.next a{font:900 clamp(36px,5vw,72px)/.9 var(--f-disp);text-decoration:none}
+.next a:hover,.next a:focus-visible{color:var(--red-t);text-shadow:-5px 0 var(--cyan),5px 0 var(--mag)}
+.sign{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding-top:16px}
+
+@media (max-width:720px){
+  body{font-size:16px}
+  .stats{grid-template-columns:1fr;gap:0}
+  .stats div{display:flex;align-items:baseline;gap:16px;padding:12px 0}
+  .stats dd{margin:0}
+  .parts li{grid-template-columns:1fr}
+  .shot{padding:10px}
+  .shot.wide{display:none}
+  .letter{display:block}
+}
+
+/* telefon ve masaüstü görüntüleri yan yana */
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px);align-items:end;margin-top:clamp(32px,5vh,56px)}
+.pair .shot{margin:0}
+.pair figure{margin:0}
+.phone{max-width:340px}
+.solo{max-width:360px}
+@media (max-width:720px){
+  .pair{grid-template-columns:1fr}
+  .phone,.solo{max-width:300px}
+}
+</style>
+</head>
+<body>
+
+<div class="band" aria-hidden="true"></div>
+<header class="top">
+  <a class="mono" href="index.html">← serhat gülaştı. // 表紙</a>
+  <span class="mono">PROJE 02 / 04</span>
+</header>
+
+<main>
+<div class="wrap">
+
+  <section class="hero" aria-labelledby="title">
+    <div class="ghost" aria-hidden="true">02</div>
+    <div class="kana" aria-hidden="true">ランチャー</div>
+    <p class="lab">MAAMUT LAUNCHER + MOSAIC // ランチャー・モザイク</p>
+    <h1 id="title">Launcher<br>+ Mosaic</h1>
+    <p class="why">“Var olan launcher seçenekleri ihtiyaçlarıma karşılık vermiyordu. MaamutNet ekosistemini applet'lerle yönetmek istedim.”</p>
+    <p class="punch">Ana ekranı baştan yazdım<span class="dot">.</span></p>
+    <p class="mono">MAAMUTNET: EVDE KURDUĞUM SERVİSLERİN VE ARAÇLARIN TAMAMI</p>
+  </section>
+
+  <section class="s" aria-labelledby="h-ne">
+    <p class="lab">01 — LAUNCHER // ランチャー</p>
+    <h2 id="h-ne">Telefonumun ana ekranı, Brain'in kapısı<span class="dot">.</span></h2>
+    <div class="col">
+      <p>Asıl işi uygulama simgelerini dizmek değil. Brain'deki her şeye, başka bir uygulamaya geçmeden, ana ekrandan ulaşmak.</p>
+      <p>Ana ekran sakin: saat, tarih, hava. Sola kaydırınca Tezgah açılıyor; Brain'in applet'leri bir metro hattının durakları gibi diziliyor. Yukarıdan çekince telefon bildirimleri ve Brain olayları tek bir akışta.</p>
+      <p>Renkler sabit değil. Hepsi telefonun duvar kâğıdından türüyor; düzen ve tipografi ise kendi tasarım dilim.</p>
+    </div>
+    <div class="pair">
+      <figure>
+        <div class="shot phone">
+          <img src="img/launcher-ev.webp" width="600" height="1333" alt="Launcher ana ekranı: koyu zemin üstünde büyük 19:57 saati, arkasında soluk dev bir 19, altında tarih ve hava durumu, en altta dört simge ve Tezgah'a giden çizgi.">
+          <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+        </div>
+        <figcaption><b>Ana ekran.</b> Bilerek boş. Bir şey istiyorsam gidip alıyorum.</figcaption>
+      </figure>
+      <figure>
+        <div class="shot phone">
+          <img src="img/launcher-haberler.webp" width="600" height="1333" alt="Tezgah'ın ilk durağı H01 Haberler: üstte durak hattı, altında 127 yeni haber ve saat sırasıyla başlıklar.">
+          <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+        </div>
+        <figcaption><b>H01 · Haberler.</b> Tezgah'ın ilk durağı. Üstteki hat, öteki durakları gösteriyor.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="h-mosaic">
+    <p class="lab">02 — MOSAIC // モザイク</p>
+    <h2 id="h-mosaic">Bir kere tarif et, her ekranda çizilsin<span class="dot">.</span></h2>
+    <div class="col">
+      <p>Mosaic, applet motoru. Bir applet'in neyi nereye koyacağı Brain'de tarif ediliyor; telefon da masaüstü de o tarifi alıp kendi ekranına göre çiziyor.</p>
+      <p>Yeni bir applet için uygulama güncellemesi gerekmiyor. Brain'de onaylandığı an hem telefonda hem masaüstünde beliriyor.</p>
+    </div>
+    <div class="pair">
+      <figure>
+        <div class="shot phone">
+          <img src="img/launcher-haberler.webp" width="600" height="1333" alt="Haberler applet'i telefonda.">
+          <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+        </div>
+        <figcaption><b>Telefonda.</b> Launcher'ın Tezgah'ı.</figcaption>
+      </figure>
+      <figure>
+        <div class="shot solo" style="max-width:440px">
+          <img src="img/kiosk-haberler.webp" width="900" height="1145" alt="Aynı Haberler applet'i masaüstünde, KS Shell'in Kiosk panelinde: aynı haberler, sarı vurgulu masaüstü teması ve dikey ニュース yazısı.">
+          <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+        </div>
+        <figcaption><b>Masaüstünde.</b> Aynı applet, KS Shell'in Kiosk panelinde. Tek satır kod değişmedi.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="h-istek">
+    <p class="lab">03 — İSTEK // 注文</p>
+    <h2 id="h-istek">Ne lazım? Yaz<span class="dot">.</span></h2>
+    <div class="col">
+      <p>Masaüstündeki Kiosk'ta bir kutu var. Ne istediğimi düz cümleyle yazıyorum; applet'i yapay zekâ kuruyor, onayımdan geçince ekrana geliyor.</p>
+      <p>Listedekiler bu kutudan doğanlar: bir çeviri aracı, sabah ekranı, servislerin durumu, son bir saatin günlüklerinden bir zaman şeridi.</p>
+    </div>
+    <figure class="shot" style="max-width:900px">
+      <img src="img/kiosk-istek.webp" width="1120" height="554" alt="Kiosk'taki istek kutusu: 'What do you need?' yazan bir giriş alanı ve altında saklanan beş istek: Çeviri, Sabah, Services, Timeline, Uygulamalar.">
+      <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+    </figure>
+    <figcaption><b>REQUEST // 注文.</b> Masaüstünün dili İngilizce; istekler Türkçe.</figcaption>
+  </section>
+
+  <section class="s" aria-labelledby="h-kaput">
+    <p class="lab">04 — KAPUTUN ALTI // 仕組み</p>
+    <h2 id="h-kaput">Merak edenler için<span class="dot">.</span></h2>
+    <ul class="parts">
+      <li><span class="mono">LAUNCHER</span><span>Kotlin ve Jetpack Compose ile yazılmış, tamamen yerel bir Android uygulaması. İçinde web sayfası yok.</span></li>
+      <li><span class="mono">BRAIN BAĞLANTISI</span><span>Brain'e kendi istemcisiyle bağlanıyor; neye erişebileceği dar bir izin listesiyle sınırlı.</span></li>
+      <li><span class="mono">TARİFLER</span><span>Applet'ler YAML ile tarif ediliyor. İçlerinde betik yok, yalnızca tasarım dilinin adlandırılmış parçaları var. Brain'in yetenekleriyle aynı onay yolundan geçiyorlar.</span></li>
+      <li><span class="mono">GÜNCELLEME</span><span>Launcher kendini güncelliyor: telefona bir onay kartı düşüyor, gerisi kendiliğinden.</span></li>
+      <li><span class="mono">GELİŞTİRME</span><span>Claude Code ile.</span></li>
+    </ul>
+  </section>
+
+  <section class="s" aria-labelledby="h-durum">
+    <p class="lab">05 — DURUM // 状況</p>
+    <h2 id="h-durum">Varsayılan launcher'ım<span class="dot">.</span></h2>
+    <div class="state"><b>ÇALIŞIYOR</b><span class="mono">+ TELEFONDA VE MASAÜSTÜNDE</span></div>
+    <div class="col">
+      <p>Sırada her şeyi arayan tek bir kutu var: telefondaki uygulamaları da Brain'deki servisleri de aynı yerden.</p>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav class="next" aria-label="Sayfalar">
+      <a href="brain.html">← brain.</a>
+      <a href="ks-shell.html">ks shell →</a>
+    </nav>
+    <div class="band" aria-hidden="true"></div>
+    <div class="sign mono"><span>MAGICAL COMPUTER LAB · 魔法計算機研究所</span><span>© 2026 SERHAT GÜLAŞTI</span></div>
+  </div>
+</footer>
+
+</body>
+</html>

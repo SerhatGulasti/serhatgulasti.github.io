@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Mahou Shoutengai · serhat gülaştı.</title>
+<meta name="description" content="Mahou Shoutengai: evdeki servislerimin içinde yürüdüğüm üç boyutlu bir çarşıya dönüşmüş hali.">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@900&family=Dela+Gothic+One&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Plan: kapağın dili, ama okumak için. Tek sütun, kutu yok; bölümleri mono etiketler ve boşluk ayırır.
+     Hareket yok, dev yazı yalnızca başlıkta ve alıntıda. */
+  --paper:#f1ebdf; --ink:#141210; --red:#e63946; --red-t:#bf2733;
+  --mute:#575149; --rule:rgba(20,18,16,.18); --ghost:rgba(20,18,16,.06);
+  --b1:#e63946; --b2:#f08a24; --b3:#f2c230; --b4:#3a9d5d; --b5:#2b6cb0; --b6:#6b4c9a;
+  --cyan:rgba(0,168,220,.42); --mag:rgba(230,57,70,.5);
+  --f-disp:'Sofia Sans Extra Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;
+  --f-kana:'Dela Gothic One','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif;
+  --f-mono:'IBM Plex Mono','IBM Plex Sans JP',ui-monospace,Menlo,Consolas,monospace;
+  --f-body:'IBM Plex Sans','IBM Plex Sans JP',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --gut:clamp(20px,6vw,112px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#141210; --ink:#f1ebdf; --red-t:#f25c68; --mute:#b9b0a1; --rule:rgba(241,235,223,.2); --ghost:rgba(241,235,223,.06);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141210; --ink:#f1ebdf; --red-t:#f25c68; --mute:#b9b0a1; --rule:rgba(241,235,223,.2); --ghost:rgba(241,235,223,.06);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--red);color:#f1ebdf}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red-t);outline-offset:4px}
+h1,h2,p,figure,blockquote,dl,dd,ul{margin:0}
+img{max-width:100%;height:auto;display:block}
+
+.band{height:10px;background:linear-gradient(to right,var(--b1) 0 16.667%,var(--b2) 0 33.333%,var(--b3) 0 50%,var(--b4) 0 66.667%,var(--b5) 0 83.333%,var(--b6) 0)}
+.mono,.lab{font:500 12px/1.5 var(--f-mono);letter-spacing:.18em;text-transform:uppercase}
+.mono{color:var(--mute);font-weight:400}
+.lab{color:var(--red-t)}
+.dot{color:var(--red)}
+
+.top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 24px;padding:20px var(--gut)}
+.top a{text-decoration:none}
+.top a:hover{color:var(--red-t)}
+
+main{padding:0 var(--gut)}
+.wrap{max-width:1180px;margin:0 auto}
+.col{max-width:65ch}
+
+/* ---------- başlık ---------- */
+.hero{position:relative;padding:clamp(40px,10vh,120px) 0 clamp(56px,10vh,112px);overflow:hidden;overflow:clip}
+.ghost{position:absolute;right:-2vw;top:-4vh;font:900 clamp(220px,44vw,620px)/.78 var(--f-disp);color:var(--ghost);pointer-events:none;user-select:none;z-index:-1}
+.kana{position:absolute;right:clamp(0px,3vw,48px);top:clamp(32px,9vh,110px);writing-mode:vertical-rl;font:400 clamp(44px,7vw,104px)/1 var(--f-kana);color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--ink) 45%,transparent);pointer-events:none;user-select:none}
+h1{font:900 clamp(72px,15vw,232px)/.8 var(--f-disp);letter-spacing:-.01em;margin:20px 0 clamp(28px,5vh,48px);text-shadow:-2px 0 var(--cyan),2px 0 var(--mag);text-wrap:balance;padding-right:clamp(48px,9vw,120px)}
+.why{font:500 clamp(20px,2.4vw,30px)/1.35 var(--f-body);max-width:28ch}
+.punch{font:900 clamp(56px,10vw,150px)/.85 var(--f-disp);margin:clamp(12px,2vh,20px) 0 24px}
+
+/* ---------- bölümler ---------- */
+section.s{padding:clamp(56px,9vh,104px) 0;border-top:1px solid var(--rule)}
+h2{font:900 clamp(44px,6.4vw,96px)/.88 var(--f-disp);margin:14px 0 clamp(20px,3vh,32px);text-wrap:balance}
+.col p + p{margin-top:1em}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(32px,5vh,56px);padding:0}
+.stats div{border-top:1px solid var(--rule);padding-top:12px}
+.stats dt{font:900 clamp(56px,8vw,112px)/.85 var(--f-disp);font-variant-numeric:tabular-nums}
+.stats div:last-child dt{color:var(--red)}
+.stats dd{margin-top:8px}
+
+/* ekran görüntüleri: köşe işaretleriyle, kutusuz */
+.shot{position:relative;margin:clamp(32px,5vh,56px) 0 0;padding:14px}
+.shot a{display:block}
+.shot img{width:100%}
+.shot i{position:absolute;width:18px;height:18px;border:0 solid var(--red)}
+.shot .tl{left:0;top:0;border-width:1.5px 0 0 1.5px}
+.shot .tr{right:0;top:0;border-width:1.5px 1.5px 0 0}
+.shot .bl{left:0;bottom:0;border-width:0 0 1.5px 1.5px}
+.shot .br{right:0;bottom:0;border-width:0 1.5px 1.5px 0}
+.letter{display:none}
+.letter{margin-top:clamp(28px,4vh,40px);padding:20px 0 4px;border-top:1.5px solid var(--red);font-size:15.5px;line-height:1.55;max-width:65ch}
+.letter .hd{margin-bottom:14px}
+.letter p + p{margin-top:.8em}
+figcaption{margin-top:14px;max-width:65ch;font-size:15px;line-height:1.5;color:var(--mute)}
+figcaption b{color:var(--ink);font-weight:500}
+
+blockquote{margin:clamp(48px,8vh,88px) 0 0}
+blockquote p{max-width:13em;font:900 clamp(40px,5.6vw,84px)/.92 var(--f-disp);text-wrap:balance}
+blockquote p::before{content:"“";color:var(--red)}
+blockquote p::after{content:"”";color:var(--red)}
+.cite{margin-top:20px;max-width:52ch;font-size:15px;line-height:1.5;color:var(--mute)}
+.after{margin-top:clamp(32px,5vh,48px);font:500 clamp(20px,2.2vw,26px)/1.4 var(--f-body);max-width:32ch}
+
+.parts{list-style:none;padding:0;max-width:80ch}
+.parts li{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:4px 32px;padding:16px 0;border-top:1px solid var(--rule)}
+.parts li:last-child{border-bottom:1px solid var(--rule)}
+.parts .mono{padding-top:4px}
+
+.state{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;margin-bottom:20px}
+.state b{font:900 clamp(28px,3.4vw,44px)/1 var(--f-disp);color:var(--red-t)}
+
+.foot{padding:clamp(48px,8vh,88px) var(--gut) 32px}
+.next{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:16px 32px;padding-bottom:40px}
+.next a{font:900 clamp(36px,5vw,72px)/.9 var(--f-disp);text-decoration:none}
+.next a:hover,.next a:focus-visible{color:var(--red-t);text-shadow:-5px 0 var(--cyan),5px 0 var(--mag)}
+.sign{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding-top:16px}
+
+@media (max-width:720px){
+  body{font-size:16px}
+  .stats{grid-template-columns:1fr;gap:0}
+  .stats div{display:flex;align-items:baseline;gap:16px;padding:12px 0}
+  .stats dd{margin:0}
+  .parts li{grid-template-columns:1fr}
+  .shot{padding:10px}
+  .shot.wide{display:none}
+  .letter{display:block}
+}
+
+.hero-shot{margin:0 0 0;padding:14px}
+.keys{list-style:none;padding:0;max-width:80ch;margin-top:clamp(32px,5vh,48px)}
+.keys li{display:grid;grid-template-columns:14rem minmax(0,1fr) auto;gap:4px 24px;padding:14px 0;border-top:1px solid var(--rule);align-items:baseline}
+.keys li:last-child{border-bottom:1px solid var(--rule)}
+.keys .nm{font:900 clamp(26px,2.6vw,36px)/1 var(--f-disp)}
+.keys .st{font:500 12px/1.4 var(--f-mono);letter-spacing:.16em;color:var(--red-t);text-align:right}
+@media (max-width:720px){
+  .keys li{grid-template-columns:minmax(0,1fr) auto}
+  .keys li > span:nth-child(2){grid-column:1/-1;grid-row:2}
+  .kana{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="band" aria-hidden="true"></div>
+<header class="top">
+  <a class="mono" href="index.html">← serhat gülaştı. // 表紙</a>
+  <span class="mono">PROJE 04 / 04</span>
+</header>
+
+<main>
+<div class="wrap">
+
+  <section class="hero" aria-labelledby="title">
+    <div class="ghost" aria-hidden="true">04</div>
+    <div class="kana" aria-hidden="true">魔法商店街</div>
+    <p class="lab">MAHOU SHOUTENGAI // 魔法商店街</p>
+    <h1 id="title">Mahou Shoutengai</h1>
+    <p class="punch">Sadece “olmak” istedim<span class="dot">.</span></p>
+    <p class="mono">MAHOU SHOUTENGAI: JAPONCA “BÜYÜLÜ ÇARŞI”</p>
+  </section>
+
+  <figure>
+    <div class="shot hero-shot">
+      <img src="img/sokak-videoteka.webp" width="1600" height="748" alt="Gece, Arnavut kaldırımlı dar bir sokak. Sağda neon tabelalı Videoteka dükkânı, raflarında kasetler; solda ÇAY yazan dikey bir tabela; tellerle kaplı karanlık bir gökyüzü. Düşük çözünürlüklü, noktalı bir görüntü.">
+      <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+    </div>
+    <figcaption><b>Videoteka.</b> Raflarındakiler YouTube arşivimdeki videolar; her biri bir VHS kaseti.</figcaption>
+  </figure>
+
+  <section class="s" aria-labelledby="h-ne" style="margin-top:clamp(56px,9vh,104px)">
+    <p class="lab">01 — NE BU? // 概要</p>
+    <h2 id="h-ne">İçinde yürüdüğüm bir sokak<span class="dot">.</span></h2>
+    <div class="col">
+      <p>Evdeki servislerimin üç boyutlu bir çarşıya dönüşmüş hali. Her dükkânın vitrininde bir servisin o anki hali duruyor; içeri girince uygulama açılıyor.</p>
+      <p>Bildirim yok. Hiçbir şey seni çağırmıyor; sen gidiyorsun. İşimi masaüstünde yapıyorum, buraya kafamı boşaltmaya geliyorum.</p>
+    </div>
+    <ul class="keys" aria-label="Dükkânlar">
+      <li><span class="nm">Videoteka</span><span>YouTube arşivim, VHS rafları halinde.</span><span class="st">AÇIK</span></li>
+      <li><span class="nm">Büyülü Radyo 31.69</span><span>Ne çalacağına karışamadığım radyo. Bilerek öyle.</span><span class="st">AÇIK</span></li>
+      <li><span class="nm">Dicey</span><span>Boş bir yetmişler diskoteği; duvarda bir müzik kutusu, iki pikap.</span><span class="st">AÇIK</span></li>
+      <li><span class="nm">Liman</span><span>Sıradaki dükkân.</span><span class="st">YAPIMDA</span></li>
+    </ul>
+  </section>
+
+  <section class="s" aria-labelledby="h-durum">
+    <p class="lab">02 — DURUM // 状況</p>
+    <h2 id="h-durum">Hikâyesi yok<span class="dot">.</span></h2>
+    <div class="state"><b>YAPIMDA</b><span class="mono">+ TARAYICIDA · BRAIN'DEN BESLENİYOR · KASITLI OLARAK 360p</span></div>
+    <div class="col">
+      <p>Anlatacağı bir hikâye yok, olması da gerekmiyor. Mesele orada olmak.</p>
+    </div>
+    <p class="mono" style="margin-top:28px">ADI BÜYÜLÜ MAHMUT'A VE ABENOBASHI MAHOU SHOUTENGAI'YE BİR SELAM.</p>
+  </section>
+
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav class="next" aria-label="Sayfalar">
+      <a href="ks-shell.html">← ks shell.</a>
+      <a href="index.html">kapağa dön →</a>
+    </nav>
+    <div class="band" aria-hidden="true"></div>
+    <div class="sign mono"><span>MAGICAL COMPUTER LAB · 魔法計算機研究所</span><span>© 2026 SERHAT GÜLAŞTI</span></div>
+  </div>
+</footer>
+
+</body>
+</html>

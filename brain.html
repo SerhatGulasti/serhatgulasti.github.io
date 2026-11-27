@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Maamut Brain · serhat gülaştı.</title>
+<meta name="description" content="Maamut Brain: evdeki sunucumda çalışan, onay kapısının arkasındaki kişisel otomasyon platformum.">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@900&family=Dela+Gothic+One&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Plan: kapağın dili, ama okumak için. Tek sütun, kutu yok; bölümleri mono etiketler ve boşluk ayırır.
+     Hareket yok, dev yazı yalnızca başlıkta ve alıntıda. */
+  --paper:#f1ebdf; --ink:#141210; --red:#e63946; --red-t:#bf2733;
+  --mute:#575149; --rule:rgba(20,18,16,.18); --ghost:rgba(20,18,16,.06);
+  --b1:#e63946; --b2:#f08a24; --b3:#f2c230; --b4:#3a9d5d; --b5:#2b6cb0; --b6:#6b4c9a;
+  --cyan:rgba(0,168,220,.42); --mag:rgba(230,57,70,.5);
+  --f-disp:'Sofia Sans Extra Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;
+  --f-kana:'Dela Gothic One','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif;
+  --f-mono:'IBM Plex Mono','IBM Plex Sans JP',ui-monospace,Menlo,Consolas,monospace;
+  --f-body:'IBM Plex Sans','IBM Plex Sans JP',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --gut:clamp(20px,6vw,112px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#141210; --ink:#f1ebdf; --red-t:#f25c68; --mute:#b9b0a1; --rule:rgba(241,235,223,.2); --ghost:rgba(241,235,223,.06);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141210; --ink:#f1ebdf; --red-t:#f25c68; --mute:#b9b0a1; --rule:rgba(241,235,223,.2); --ghost:rgba(241,235,223,.06);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--red);color:#f1ebdf}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red-t);outline-offset:4px}
+h1,h2,p,figure,blockquote,dl,dd,ul{margin:0}
+img{max-width:100%;height:auto;display:block}
+
+.band{height:10px;background:linear-gradient(to right,var(--b1) 0 16.667%,var(--b2) 0 33.333%,var(--b3) 0 50%,var(--b4) 0 66.667%,var(--b5) 0 83.333%,var(--b6) 0)}
+.mono,.lab{font:500 12px/1.5 var(--f-mono);letter-spacing:.18em;text-transform:uppercase}
+.mono{color:var(--mute);font-weight:400}
+.lab{color:var(--red-t)}
+.dot{color:var(--red)}
+
+.top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 24px;padding:20px var(--gut)}
+.top a{text-decoration:none}
+.top a:hover{color:var(--red-t)}
+
+main{padding:0 var(--gut)}
+.wrap{max-width:1180px;margin:0 auto}
+.col{max-width:65ch}
+
+/* ---------- başlık ---------- */
+.hero{position:relative;padding:clamp(40px,10vh,120px) 0 clamp(56px,10vh,112px);overflow:hidden;overflow:clip}
+.ghost{position:absolute;right:-2vw;top:-4vh;font:900 clamp(220px,44vw,620px)/.78 var(--f-disp);color:var(--ghost);pointer-events:none;user-select:none;z-index:-1}
+.kana{position:absolute;right:clamp(0px,3vw,48px);top:clamp(32px,9vh,110px);writing-mode:vertical-rl;font:400 clamp(44px,7vw,104px)/1 var(--f-kana);color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--ink) 45%,transparent);pointer-events:none;user-select:none}
+h1{font:900 clamp(72px,15vw,232px)/.8 var(--f-disp);letter-spacing:-.01em;margin:20px 0 clamp(28px,5vh,48px);text-shadow:-2px 0 var(--cyan),2px 0 var(--mag);text-wrap:balance;padding-right:clamp(48px,9vw,120px)}
+.why{font:500 clamp(20px,2.4vw,30px)/1.35 var(--f-body);max-width:28ch}
+.punch{font:900 clamp(56px,10vw,150px)/.85 var(--f-disp);margin:clamp(12px,2vh,20px) 0 24px}
+
+/* ---------- bölümler ---------- */
+section.s{padding:clamp(56px,9vh,104px) 0;border-top:1px solid var(--rule)}
+h2{font:900 clamp(44px,6.4vw,96px)/.88 var(--f-disp);margin:14px 0 clamp(20px,3vh,32px);text-wrap:balance}
+.col p + p{margin-top:1em}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(32px,5vh,56px);padding:0}
+.stats div{border-top:1px solid var(--rule);padding-top:12px}
+.stats dt{font:900 clamp(56px,8vw,112px)/.85 var(--f-disp);font-variant-numeric:tabular-nums}
+.stats div:last-child dt{color:var(--red)}
+.stats dd{margin-top:8px}
+
+/* ekran görüntüleri: köşe işaretleriyle, kutusuz */
+.shot{position:relative;margin:clamp(32px,5vh,56px) 0 0;padding:14px}
+.shot a{display:block}
+.shot img{width:100%}
+.shot i{position:absolute;width:18px;height:18px;border:0 solid var(--red)}
+.shot .tl{left:0;top:0;border-width:1.5px 0 0 1.5px}
+.shot .tr{right:0;top:0;border-width:1.5px 1.5px 0 0}
+.shot .bl{left:0;bottom:0;border-width:0 0 1.5px 1.5px}
+.shot .br{right:0;bottom:0;border-width:0 1.5px 1.5px 0}
+.letter{display:none}
+.letter{margin-top:clamp(28px,4vh,40px);padding:20px 0 4px;border-top:1.5px solid var(--red);font-size:15.5px;line-height:1.55;max-width:65ch}
+.letter .hd{margin-bottom:14px}
+.letter p + p{margin-top:.8em}
+figcaption{margin-top:14px;max-width:65ch;font-size:15px;line-height:1.5;color:var(--mute)}
+figcaption b{color:var(--ink);font-weight:500}
+
+blockquote{margin:clamp(48px,8vh,88px) 0 0}
+blockquote p{max-width:13em;font:900 clamp(40px,5.6vw,84px)/.92 var(--f-disp);text-wrap:balance}
+blockquote p::before{content:"“";color:var(--red)}
+blockquote p::after{content:"”";color:var(--red)}
+.cite{margin-top:20px;max-width:52ch;font-size:15px;line-height:1.5;color:var(--mute)}
+.after{margin-top:clamp(32px,5vh,48px);font:500 clamp(20px,2.2vw,26px)/1.4 var(--f-body);max-width:32ch}
+
+.parts{list-style:none;padding:0;max-width:80ch}
+.parts li{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:4px 32px;padding:16px 0;border-top:1px solid var(--rule)}
+.parts li:last-child{border-bottom:1px solid var(--rule)}
+.parts .mono{padding-top:4px}
+
+.state{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;margin-bottom:20px}
+.state b{font:900 clamp(28px,3.4vw,44px)/1 var(--f-disp);color:var(--red-t)}
+
+.foot{padding:clamp(48px,8vh,88px) var(--gut) 32px}
+.next{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:16px 32px;padding-bottom:40px}
+.next a{font:900 clamp(36px,5vw,72px)/.9 var(--f-disp);text-decoration:none}
+.next a:hover,.next a:focus-visible{color:var(--red-t);text-shadow:-5px 0 var(--cyan),5px 0 var(--mag)}
+.sign{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding-top:16px}
+
+@media (max-width:720px){
+  body{font-size:16px}
+  .stats{grid-template-columns:1fr;gap:0}
+  .stats div{display:flex;align-items:baseline;gap:16px;padding:12px 0}
+  .stats dd{margin:0}
+  .parts li{grid-template-columns:1fr}
+  .shot{padding:10px}
+  .shot.wide{display:none}
+  .letter{display:block}
+}
+</style>
+</head>
+<body>
+
+<div class="band" aria-hidden="true"></div>
+<header class="top">
+  <a class="mono" href="index.html">← serhat gülaştı. // 表紙</a>
+  <span class="mono">PROJE 01 / 04</span>
+</header>
+
+<main>
+<div class="wrap">
+
+  <section class="hero" aria-labelledby="title">
+    <div class="ghost" aria-hidden="true">01</div>
+    <div class="kana" aria-hidden="true">ブレイン</div>
+    <p class="lab">MAAMUT BRAIN // マームット・ブレイン</p>
+    <h1 id="title">Maamut Brain</h1>
+    <p class="why">“Tüm servislerimi MCP için tek çatı altında toplamak istedim.”</p>
+    <p class="punch">Fazla oldu<span class="dot">.</span></p>
+    <p class="mono">MCP: YAPAY ZEKÂ ASİSTANLARININ DIŞ ARAÇLARA BAĞLANDIĞI AÇIK PROTOKOL</p>
+  </section>
+
+  <section class="s" aria-labelledby="h-ne">
+    <p class="lab">01 — NE BU? // 概要</p>
+    <h2 id="h-ne">Evdeki sunucumda yaşayan bir otomasyon platformu<span class="dot">.</span></h2>
+    <div class="col">
+      <p>Müziğim, videolarım, kitaplarım, haber akışım, yedeklerim: hepsine tek bir kapıdan ulaşılıyor. Kapının öbür tarafında yapay zekâ var.</p>
+      <p>Bir şeye ihtiyacım olduğunda Claude'a söylüyorum. Gereken yeteneği o yazıyor, telefonuma bir onay bildirimi düşüyor. Ben onaylamadan hiçbir şey çalışmıyor.</p>
+    </div>
+    <dl class="stats">
+      <div><dt>24+</dt><dd class="mono">BAĞLI SERVİS</dd></div>
+      <div><dt>35+</dt><dd class="mono">YETENEK</dd></div>
+      <div><dt>1</dt><dd class="mono">ONAY KAPISI</dd></div>
+    </dl>
+  </section>
+
+  <section class="s" aria-labelledby="h-posta">
+    <p class="lab">02 — POSTA // 手紙</p>
+    <h2 id="h-posta">Sistemim bana mektup yazıyor<span class="dot">.</span></h2>
+    <div class="col">
+      <p>Brain'in içinde Kâtip adında ayrı bir yapay zekâ oturumu çalışıyor. Günlükleri okuyor, aksayan işleri buluyor ve bana mektup yazıyor.</p>
+      <p>Yetkileri bilerek dar. Okuyabilir, teşhis koyabilir, önerebilir. Sistemi kendi başına değiştiremez; mektuptaki düğmeye ben basarım.</p>
+    </div>
+
+    <div class="letter">
+      <p class="mono hd">KİMDEN: KÂTİP · 11 KAS 2026 · YEDEK DÖRT GÜNDÜR ALINAMIYOR</p>
+      <p>Selam Serhat,</p>
+      <p>Yedek skill'i 8, 9, 10 ve 11 Kasım'da üst üste düştü — toplam dokuz kez. Hep aynı hata: paket çok büyük, 91402396 bayt, tavan ise 67108864. Yani son dört gündür sistemin kayıtlı bir yedeği YOK; en son çalışan yedek 7 Kasım'dan kalma. 10 Kasım'daki dökümde paketin büyük kısmı belli: cay/gorsel/ tek başına 45587113 bayt (45 MB), onu sahaf/dizin/ 1915470 bayt izliyor. Gazete görselleri birikip tavanı aşıyor.</p>
+      <p>Önerim: ya cay/gorsel/'i yedek_haric.json'a ekleyip (görseller zaten yeniden üretilebilir) paketi küçültmek, ya da yedek tavanını 67 MB'ın üstüne çekmek. Birincisi daha temiz — yedek asıl veriyi korusun, üretilebilir görseli değil.</p>
+      <p>— kâtip</p>
+    </div>
+    <figure class="shot wide">
+      <a href="img/posta-yedek.webp" aria-label="Mektubun ekran görüntüsünü tam boyutta aç"><img src="img/posta-yedek.webp" width="1600" height="395" alt="Posta vitrininde Kâtip'in mektubu: yedek beceri dört gündür üst üste düşüyor; sebep gazete görsellerinin tuttuğu 45 MB'lık klasör. İki çözüm öneriyor, birini daha temiz bulduğunu söylüyor."></a>
+      <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+    </figure>
+    <figcaption><b>11 Kasım.</b> Yedek dört gündür alınamıyor. Kâtip sebebi bulmuş, iki yol önermiş ve hangisinin daha temiz olduğunu da söylemiş. Karar bende.</figcaption>
+
+    <blockquote>
+      <p>tahminle dışlama önermiyorum, önce Serhat'ın teyit etmesi gerekiyor.</p>
+    </blockquote>
+    <p class="cite">Kâtip, bir gün önceki kuru denemede. Bir klasörün yedekten çıkarılıp çıkarılamayacağından emin olamadı. Tahmin yürütmek yerine durdu ve bana sordu.</p>
+    <p class="after">Yapay zekâya yetki verirken en çok istediğim şey buydu: emin olmadığında durması.</p>
+  </section>
+
+  <section class="s" aria-labelledby="h-vitrin">
+    <p class="lab">03 — VİTRİNLER // 窓</p>
+    <h2 id="h-vitrin">Brain görünmez. Vitrinleri görünür<span class="dot">.</span></h2>
+    <div class="col">
+      <p>Brain arka planda çalışıyor; servislerine vitrinlerden bakıyorum. Her vitrin bir servisin yüzü. Aynı veriler telefonda Launcher'da, masaüstünde KS Shell'de de karşıma çıkıyor.</p>
+    </div>
+    <figure class="shot">
+      <a href="img/arsiv.webp" aria-label="Arşiv ekran görüntüsünü tam boyutta aç"><img src="img/arsiv.webp" width="1600" height="856" alt="Arşiv vitrini: video filtresinde 17 kayıt; Windows 95, Apple II Forever, The Macintosh Computer, BBS: The Documentary, Commodore 64 gibi eski bilgisayar belgeselleri döşeme halinde."></a>
+      <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+    </figure>
+    <figcaption><b>Arşiv.</b> İnternet Arşivi'nden topladığım eski bilgisayar belgeselleri. Evdeki ağ diskinde duruyor, Brain'den açılıyor.</figcaption>
+  </section>
+
+  <section class="s" aria-labelledby="h-kaput">
+    <p class="lab">04 — KAPUTUN ALTI // 仕組み</p>
+    <h2 id="h-kaput">Merak edenler için<span class="dot">.</span></h2>
+    <ul class="parts">
+      <li><span class="mono">ÇALIŞTIĞI YER</span><span>Proxmox üzerinde, kendi Linux konteynerinde.</span></li>
+      <li><span class="mono">KAPI</span><span>Bir MCP sunucusu. Claude, Gemini, ChatGPT ve yerelde çalışan modeller aynı kapıdan bağlanıyor.</span></li>
+      <li><span class="mono">YETKİ</span><span>Kendi OAuth sunucusu var. Her istemcinin ayrı bir izin listesi var; listede olmayan reddediliyor. Giriş Authentik üzerinden.</span></li>
+      <li><span class="mono">YENİ YETENEK</span><span>Önce öneri olarak geliyor, telefona onay düşüyor. Onaylanınca servisi yeniden başlatmadan devreye giriyor.</span></li>
+      <li><span class="mono">GELİŞTİRME</span><span>Claude Code ile.</span></li>
+    </ul>
+  </section>
+
+  <section class="s" aria-labelledby="h-durum">
+    <p class="lab">05 — DURUM // 状況</p>
+    <h2 id="h-durum">Her gün kullanıyorum<span class="dot">.</span></h2>
+    <div class="state"><b>ÇALIŞIYOR</b><span class="mono">+ BAŞTAN AŞAĞI TOPARLANIYOR</span></div>
+    <div class="col">
+      <p>Şu sıralar katmanlarını ayırıyor, yetkiyi tek bir kapıda topluyorum. Fazla olmuştu, demiştim.</p>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav class="next" aria-label="Sayfalar">
+      <a href="index.html">← kapak.</a>
+      <a href="launcher.html">launcher + mosaic →</a>
+    </nav>
+    <div class="band" aria-hidden="true"></div>
+    <div class="sign mono"><span>MAGICAL COMPUTER LAB · 魔法計算機研究所</span><span>© 2026 SERHAT GÜLAŞTI</span></div>
+  </div>
+</footer>
+
+</body>
+</html>

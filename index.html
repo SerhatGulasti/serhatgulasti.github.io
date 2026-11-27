@@ -1,32 +1,607 @@
 <!DOCTYPE html>
-<html lang="">
-  <head>
-    <title>serhat gulasti. - your local annoying it guy.</title>
-    <meta charset="utf-8">
-    <title></title>
-    <link rel="stylesheet" href="main.css">
-    
-  </head>
-  <body>
-   <!-- <div class="bgvideo">
-     <video autoplay loop muted>
-       <source src="https://ia601503.us.archive.org/12/items/vhs-static-vcr-noise-blue-overlay-video-effect-black-background/VHS%20Static%20_%20VCR%20Noise%20Blue%20Overlay%20Video%20Effect%20Black%20Background.mp4" type="video/mp4">
-     </video>
-   </div> -->
-    <main>
-      <div id="title">
-      serhat gulasti.
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>serhatgulasti.com Çizgi taslağı</title>
+<meta name="description" content="serhat gülaştı. your local annoying it guy.">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@900&family=Dela+Gothic+One&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Plan: sayfa tek bir 3×3 baskı tabakası, ekran onun üstünde gezen pencere.
+     Kutu yok: renk alanları, dev yazı ve tabakayı baştan sona dolaşan altı renkli tek çizgi. */
+  --paper:#f1ebdf; --ink:#141210; --table:#ddd4c1;
+  --red:#e63946; --red-t:#bf2733; --red-ti:#f25c68;
+  --mute:#575149; --mute-i:#b9b0a1;
+  --b1:#e63946; --b2:#f08a24; --b3:#f2c230; --b4:#3a9d5d; --b5:#2b6cb0; --b6:#6b4c9a;
+  --cyan:rgba(0,168,220,.42); --mag:rgba(230,57,70,.5);
+  --f-disp:'Sofia Sans Extra Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;
+  --f-kana:'Dela Gothic One','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif;
+  --f-mono:'IBM Plex Mono','IBM Plex Sans JP',ui-monospace,Menlo,Consolas,monospace;
+  --f-body:'IBM Plex Sans','IBM Plex Sans JP',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#141210; --ink:#f1ebdf; --table:#070606;
+    --red-t:#f25c68; --red-ti:#bf2733; --mute:#b9b0a1; --mute-i:#575149;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141210; --ink:#f1ebdf; --table:#070606;
+  --red-t:#f25c68; --red-ti:#bf2733; --mute:#b9b0a1; --mute-i:#575149;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--table);color:var(--ink);font-family:var(--f-body);overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+::selection{background:var(--red);color:#f1ebdf}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ac,var(--red-t));outline-offset:4px}
+
+/* ---------- sahne: kaydırma, yapışkan pencere ---------- */
+#scroller{height:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;overscroll-behavior:none;container-type:size;scrollbar-width:none;outline:none}
+#scroller::-webkit-scrollbar{display:none}
+#rig{display:grid}
+#stage{grid-area:1/1;position:sticky;top:0;height:100cqh;overflow:hidden;overflow:clip;background:var(--table)}
+#track{grid-area:1/1;pointer-events:none}
+.snap{height:100cqh;scroll-snap-align:start;scroll-snap-stop:always}
+
+/* ---------- tabaka ---------- */
+#world{position:absolute;left:0;top:0;width:300cqw;height:300cqh;background:var(--paper);transform-origin:0 0;will-change:transform;
+  transform:translate3d(-200cqw,0,0);
+  --t:clamp(4px,.95cqh,10px);--T:calc(var(--t) * 6);--R:calc(var(--t) * 5);--B:calc(var(--R) + var(--T));
+  --bx:clamp(12px,4.5cqw,72px);--by:86cqh;--dr:56cqh;
+  --ring-a:transparent calc(var(--R) - .5px),var(--b6) var(--R) calc(var(--R) + var(--t)),var(--b5) 0 calc(var(--R) + var(--t) * 2),var(--b4) 0 calc(var(--R) + var(--t) * 3),var(--b3) 0 calc(var(--R) + var(--t) * 4),var(--b2) 0 calc(var(--R) + var(--t) * 5),var(--b1) 0 calc(var(--R) + var(--t) * 6),transparent calc(var(--R) + var(--t) * 6 + .5px);
+  --ring-b:transparent calc(var(--R) - .5px),var(--b1) var(--R) calc(var(--R) + var(--t)),var(--b2) 0 calc(var(--R) + var(--t) * 2),var(--b3) 0 calc(var(--R) + var(--t) * 3),var(--b4) 0 calc(var(--R) + var(--t) * 4),var(--b5) 0 calc(var(--R) + var(--t) * 5),var(--b6) 0 calc(var(--R) + var(--t) * 6),transparent calc(var(--R) + var(--t) * 6 + .5px)}
+
+#disc{position:absolute;width:calc(var(--dr) * 2);height:calc(var(--dr) * 2);left:calc(150cqw - var(--dr));top:calc(150cqh - var(--dr));border-radius:50%;background:var(--red)}
+
+.cell{position:absolute;left:calc(var(--c) * 100cqw);top:calc(var(--r) * 100cqh);width:100cqw;height:100cqh;overflow:hidden;
+  --sx:calc(var(--c) + .5);--sy:calc(var(--r) + .5);
+  --fg:var(--ink);--mu:var(--mute);--ac:var(--red-t);color:var(--fg);
+  --px:clamp(24px,6cqw,112px);--pl:var(--px);--pr:var(--px)}
+.f-ink{background:var(--ink);--fg:var(--paper);--mu:var(--mute-i);--ac:var(--red-ti);color:var(--fg)}
+.f-red{--fg:#141210;--mu:#141210;--ac:#141210}
+
+.body{position:absolute;left:var(--pl);right:var(--pr);top:11cqh;bottom:17cqh;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.6cqh,30px)}
+.lab{position:absolute;left:var(--pl);top:clamp(18px,4.2cqh,40px);margin:0;font:500 clamp(10.5px,.85cqw,12px)/1.4 var(--f-mono);letter-spacing:.2em;color:var(--ac)}
+.lab.in{position:static}
+.foot{position:absolute;left:var(--pl);right:var(--pr);top:calc(var(--by) + var(--T) + 1.3cqh);margin:0;font:400 clamp(10.5px,.85cqw,12px)/1.5 var(--f-mono);letter-spacing:.16em;color:var(--mu)}
+
+/* ---------- yazı ---------- */
+h1,h2,h3,p{margin:0}
+.mega{font:900 min(28cqw,36cqh)/.8 var(--f-disp);letter-spacing:-.01em;padding-bottom:.08em}
+.xl{font:900 min(15cqw,19cqh)/.86 var(--f-disp);text-wrap:balance}
+.l{font:900 clamp(34px,min(7cqw,10cqh),120px)/.9 var(--f-disp);text-wrap:balance}
+.copy{font:400 clamp(15px,1.3cqw,19px)/1.55 var(--f-body);max-width:46ch}
+.mono{font:400 clamp(10.5px,.85cqw,12px)/1.6 var(--f-mono);letter-spacing:.14em;color:var(--mu)}
+.blk{display:block}
+.dot{color:var(--red)}
+.outline{color:transparent;-webkit-text-stroke:max(1.5px,.013em) var(--fg)}
+.ch{text-shadow:-2px 0 var(--cyan),2px 0 var(--mag)}
+#stage.mv .ch{text-shadow:-12px 0 var(--cyan),12px 0 var(--mag)}
+.slip .ch{animation:slip .46s steps(1) 1}
+@keyframes slip{
+  0%{text-shadow:-9px 0 var(--cyan),9px 0 var(--mag)}
+  30%{text-shadow:5px 0 var(--cyan),-4px 0 var(--mag)}
+  55%{text-shadow:-14px 2px var(--cyan),12px -1px var(--mag)}
+  80%{text-shadow:-3px 0 var(--cyan),3px 0 var(--mag)}
+}
+
+.ghost{position:absolute;font:900 min(62cqw,100cqh)/.78 var(--f-disp);color:color-mix(in srgb,var(--fg) 6%,transparent);white-space:nowrap;pointer-events:none;user-select:none}
+.kana{position:absolute;writing-mode:vertical-rl;font:400 min(11cqw,17cqh)/1 var(--f-kana);color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--fg) 50%,transparent);white-space:nowrap;pointer-events:none;user-select:none}
+
+/* katmanlar kamerayla farklı hızda kayar. transform'u JS yazar, yalnız yakındaki karelerde */
+.px.lv{will-change:transform}
+
+/* ---------- 01 isim ---------- */
+.namewrap{position:relative;align-self:flex-start;padding:clamp(8px,1.4cqh,16px) clamp(10px,1.4cqw,20px);margin-left:calc(clamp(10px,1.4cqw,20px) * -1)}
+.tick{position:absolute;width:16px;height:16px;border:0 solid var(--red)}
+.tick.tl{left:0;top:0;border-width:1.5px 0 0 1.5px}
+.tick.tr{right:0;top:0;border-width:1.5px 1.5px 0 0}
+.tick.bl{left:0;bottom:0;border-width:0 0 1.5px 1.5px}
+.tick.br{right:0;bottom:0;border-width:0 1.5px 1.5px 0}
+.under{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 32px}
+.tag{font:500 clamp(18px,2cqw,28px)/1.2 var(--f-body)}
+
+/* ---------- 03–04 laboratuvar ---------- */
+.rows{list-style:none;margin:0;padding:0;--nf:clamp(28px,min(4.6cqw,6.6cqh),68px)}
+.rows li{display:grid;grid-template-columns:9.5rem calc(var(--nf) * var(--nw,7)) minmax(0,1fr) auto;column-gap:clamp(16px,2cqw,32px);align-items:baseline;padding:clamp(7px,1.5cqh,15px) 0;border-top:1px solid color-mix(in srgb,var(--fg) 20%,transparent)}
+.rows li:last-child{border-bottom:1px solid color-mix(in srgb,var(--fg) 20%,transparent)}
+.was,.st{font:400 clamp(10.5px,.8cqw,11.5px)/1.4 var(--f-mono);letter-spacing:.16em;color:var(--mu)}
+.was s{text-decoration-color:var(--red);text-decoration-thickness:2px}
+.st{color:var(--ac);text-align:right}
+.nm{font:900 var(--nf)/.9 var(--f-disp)}
+.nm .go{text-decoration:none}
+.nm .go span{color:var(--ac)}
+.nm .go:hover,.nm .go:focus-visible{color:var(--ac);text-shadow:-5px 0 var(--cyan),5px 0 var(--mag)}
+.ds{font:400 clamp(13.5px,1.1cqw,16px)/1.45 var(--f-body);max-width:46ch}
+
+/* ---------- 06 mesai ---------- */
+.split{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
+.half{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2.2cqh,24px);padding:13cqh var(--px) 17cqh}
+.half:not(.f-ink){background:var(--paper)}
+.half .kana{font-size:min(30cqw,50cqh);right:-2cqw;top:8cqh;writing-mode:horizontal-tb;-webkit-text-stroke-color:color-mix(in srgb,var(--fg) 22%,transparent)}
+
+/* ---------- 07 anime, 08 kanallar ---------- */
+.inl{align-self:flex-start;font:900 clamp(30px,min(4.4cqw,6.4cqh),64px)/1 var(--f-disp);text-decoration:none;display:inline-flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.inl small{font:500 clamp(10.5px,.85cqw,12px)/1 var(--f-mono);letter-spacing:.18em;color:var(--ac)}
+.lks{display:flex;flex-direction:column}
+.lk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:4px 24px;padding:clamp(6px,1.3cqh,14px) 0;border-top:1px solid color-mix(in srgb,var(--fg) 20%,transparent);text-decoration:none}
+.lk:last-child{border-bottom:1px solid color-mix(in srgb,var(--fg) 20%,transparent)}
+.lk .w{font:900 clamp(34px,min(6cqw,9.6cqh),104px)/.92 var(--f-disp);transition:color .15s}
+.lk .k{font:400 clamp(12px,1.1cqw,17px)/1 var(--f-kana);color:var(--mu)}
+.lk .u{font:400 clamp(11px,.9cqw,13px)/1.4 var(--f-mono);letter-spacing:.08em;color:var(--mu);text-align:right}
+.lk:hover .w,.lk:focus-visible .w,.inl:hover,.inl:focus-visible{color:var(--ac);text-shadow:-6px 0 var(--cyan),6px 0 var(--mag)}
+
+/* ---------- çizgi ---------- */
+.bh,.bv,.bc{position:absolute;pointer-events:none}
+.bh{height:var(--T);background:linear-gradient(to bottom,var(--b1) 0 16.667%,var(--b2) 0 33.333%,var(--b3) 0 50%,var(--b4) 0 66.667%,var(--b5) 0 83.333%,var(--b6) 0)}
+.bh.rev{background:linear-gradient(to top,var(--b1) 0 16.667%,var(--b2) 0 33.333%,var(--b3) 0 50%,var(--b4) 0 66.667%,var(--b5) 0 83.333%,var(--b6) 0)}
+.bv{width:var(--T);background:linear-gradient(to right,var(--b1) 0 16.667%,var(--b2) 0 33.333%,var(--b3) 0 50%,var(--b4) 0 66.667%,var(--b5) 0 83.333%,var(--b6) 0)}
+.bc{width:var(--B);height:var(--B)}
+
+/* ---------- baskı işaretleri ---------- */
+.reg{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none;
+  background:linear-gradient(var(--red),var(--red)) center/100% 1.5px no-repeat,linear-gradient(var(--red),var(--red)) center/1.5px 100% no-repeat}
+.reg::after{content:"";position:absolute;inset:6px;border:1.5px solid var(--red);border-radius:50%}
+.cm{position:absolute;background:var(--ink);pointer-events:none}
+.cm.h{height:5px;width:5cqh}
+.cm.v{width:5px;height:5cqh}
+.slug{position:absolute;white-space:nowrap;color:var(--ink);pointer-events:none}
+.slug.s1{left:9cqh;top:-9.5cqh;font:500 max(3.6cqh,34px)/1 var(--f-mono);letter-spacing:.16em;color:var(--mute)}
+.slug.s2{left:9cqh;top:303cqh;font:900 max(9cqh,84px)/1 var(--f-disp)}
+.slug.s3{right:9cqh;top:305.5cqh;font:500 max(3.6cqh,34px)/1 var(--f-mono);letter-spacing:.16em;color:var(--mute)}
+
+/* ---------- pusula ---------- */
+#hud{--hfg:var(--ink);position:absolute;z-index:6;top:clamp(12px,2.6cqh,26px);right:calc(clamp(12px,4.5cqw,72px) + clamp(4px,.95cqh,10px) * 6 + 14px);display:flex;flex-direction:column;align-items:flex-end;gap:6px;color:var(--hfg);transition:color .3s}
+#map{display:grid;grid-template-columns:repeat(3,20px);grid-auto-rows:20px}
+#map a{grid-column:calc(var(--c) + 1);grid-row:calc(var(--r) + 1);display:grid;place-items:center;border-radius:50%}
+#map a::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.3;transition:width .2s,height .2s,opacity .2s,background-color .2s}
+#map a.seen::before{opacity:.9}
+#map a.on::before{width:11px;height:11px;opacity:1;background:var(--red)}
+#hud[data-tone="red"] #map a.on::before{background:#141210}
+#hud[data-tone="ink"]{--hfg:var(--paper)}
+#hud[data-tone="red"]{--hfg:#141210}
+#here{font:500 11px/1.2 var(--f-mono);letter-spacing:.18em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#grain{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:.55;background-size:128px 128px}
+
+/* tam sayfa görünümü */
+#stage.ov .cell{cursor:zoom-in}
+#stage.ov .cell:hover .ghost{color:color-mix(in srgb,var(--red) 75%,transparent)}
+#stage.ov .f-red:hover .ghost{color:color-mix(in srgb,#141210 30%,transparent)}
+
+/* ---------- dar ekran ---------- */
+@media (max-width:900px){
+  #world{--dr:50cqh}
+}
+@media (max-width:720px){
+  .slug.s3{right:auto;left:9cqh;top:calc(303cqh + 100px)}
+  .rows li{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"was st" "nm nm" "ds ds";row-gap:2px}
+  .was{grid-area:was}.st{grid-area:st}.nm{grid-area:nm}.ds{grid-area:ds}
+  .split{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+  .half{padding:12cqh var(--px) 2cqh}
+  .half + .half{padding:2cqh var(--px) 17cqh}
+  .half .kana{top:auto;bottom:-4cqh}
+  .lk{grid-template-columns:minmax(0,1fr) auto}
+  .lk .u{grid-column:1/-1;text-align:left}
+  .hide-s{display:none}
+}
+@media (max-height:700px) and (max-width:720px){
+  .hide-xs{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .px{transform:none!important}
+  .slip .ch{animation:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div id="scroller">
+<div id="rig">
+<div id="stage">
+
+  <div id="hud" data-tone="paper">
+    <nav id="map" aria-label="Sayfa haritası">
+      <a href="#isim" style="--c:2;--r:0" aria-label="01 İsim"></a>
+      <a href="#tez" style="--c:1;--r:0" aria-label="02 Tez"></a>
+      <a href="#lab" style="--c:0;--r:0" aria-label="03 Laboratuvar"></a>
+      <a href="#lab-devam" style="--c:0;--r:1" aria-label="04 Laboratuvar, devam"></a>
+      <a href="#motto" style="--c:1;--r:1" aria-label="05 Motto"></a>
+      <a href="#mesai" style="--c:2;--r:1" aria-label="06 Mesai"></a>
+      <a href="#mesai-disi" style="--c:2;--r:2" aria-label="07 Mesai dışı"></a>
+      <a href="#kanallar" style="--c:1;--r:2" aria-label="08 Kanallar"></a>
+      <a href="#son" style="--c:0;--r:2" aria-label="09 Son"></a>
+    </nav>
+    <div id="here" aria-hidden="true">01 / 09</div>
+    <div id="here-sr" class="sr" aria-live="polite"></div>
+  </div>
+
+  <main id="world">
+    <div id="disc" aria-hidden="true"></div>
+
+    <!-- 01 -->
+    <section class="cell" style="--c:2;--r:0" data-label="İSİM // 名前" data-tone="paper" aria-labelledby="t1">
+      <div class="ghost px" style="--k:.3;--m:-16px;right:-3cqw;top:-7cqh" aria-hidden="true">01</div>
+      <div class="kana px" style="--k:-.22;--m:26px;right:calc(var(--px) + 2cqw);top:15cqh" aria-hidden="true">セルハト</div>
+      <p class="lab">01 — İSİM // 名前</p>
+      <div class="body" style="justify-content:flex-end">
+        <div class="namewrap">
+          <i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
+          <h1 class="mega ch px" id="t1" style="--k:-.08;--m:8px">serhat<br>gülaştı<span class="dot">.</span></h1>
+        </div>
+        <div class="under">
+          <p class="tag">your local annoying it guy.</p>
+          <p class="mono">ご近所の迷惑なIT係</p>
+        </div>
       </div>
-      <nav>
-        <div class="nav-button" id="nav1"><span class="nav-text"><a href="https://www.linkedin.com/in/serhatgulasti/" target="_blank">who am i?</a></span></div>
-        <div class="nav-button" id="nav3"><span class="nav-text"><a href="https://youtube.com/buyulumahmut/" target="_blank">youtube.</a></span></div>
-        <div class="nav-button" id="nav4"><span class="nav-text"><a href="https://git.serhatgulasti.com/serhatgulasti" target="_blank" >git.</a></span></div>
-        <div class="nav-button" id="nav5"><span class="nav-text"><a href="https://blog.serhatgulasti.com" target="_blank" >blog.</a></span></div>
-        <div class="nav-button" id="nav2"><span class="nav-text"><a href="mailto:hi@serhatgulasti.com">mail.</a></div>
-      </nav>
-    </main>
-    <div id="copyright">
-      <span id="cp-text">designed by serhat gülaştı. all rights reserved.</span>
+      <p class="foot">← KAYDIR, ÇİZGİYİ TAKİP ET // 線をたどって</p>
+    </section>
+
+    <!-- 02 -->
+    <section class="cell" style="--c:1;--r:0" data-label="TEZ // 主張" data-tone="paper" aria-labelledby="t2">
+      <div class="ghost px" style="--k:.3;--m:-16px;right:-4cqw;top:-8cqh" aria-hidden="true">02</div>
+      <div class="kana px" style="--k:-.22;--m:26px;right:calc(var(--px) + 1cqw);top:16cqh;font-size:min(15cqw,24cqh)" aria-hidden="true">自作</div>
+      <p class="lab">02 — TEZ // 主張</p>
+      <div class="body">
+        <h2 class="xl" id="t2">
+          <span class="blk outline px" style="--k:.12;--m:-6px">Hazırı vardı.</span>
+          <span class="blk ch px" style="--k:-.1;--m:10px">Yine de<br>kendim yaptım<span class="dot">.</span></span>
+        </h2>
+        <p class="copy">Bulut vardı, eve sunucu kurdum. Uygulaması vardı, kendim yazdım. Hazır tema vardı, tasarım dili icat ettim. Bu sayfa o huyun dökümüdür.</p>
+        <p class="mono">既製品はあった。それでも自分で作った。<span class="hide-s"> // </span><br class="hide-xs">* HAZIRI ÇOĞU ZAMAN DAHA İYİYDİ. MESELE O DEĞİL.</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="cell" style="--c:0;--r:0" data-label="LABORATUVAR // 研究所" data-tone="paper" aria-labelledby="t3">
+      <div class="ghost px" style="--k:.3;--m:-16px;right:-4cqw;top:-8cqh" aria-hidden="true">03</div>
+      <p class="lab">03 — LABORATUVAR // 研究所</p>
+      <div class="body">
+        <div>
+          <h2 class="l ch px" id="t3" style="--k:-.08;--m:8px">Magical Computer Lab</h2>
+          <p class="mono hide-xs" style="margin-top:8px">EXPERIMENTAL SYSTEMS, AGENTIC NONSENSE &amp; CONTROLLED INSTABILITY // 魔法計算機研究所</p>
+        </div>
+        <ol class="rows" style="--nw:6.2">
+          <li><p class="was"><s>ASİSTAN</s> VARDI</p><h3 class="nm"><a class="go" href="brain.html">Maamut Brain <span aria-hidden="true">→</span></a></h3><p class="ds">Evdeki sunucuda yaşayan kişisel otomasyon. Yeteneği Claude yazar, ben onaylarım.</p><p class="st">ÇALIŞIYOR</p></li>
+          <li><p class="was"><s>LAUNCHER</s> VARDI</p><h3 class="nm"><a class="go" href="launcher.html">Maamut Launcher <span aria-hidden="true">→</span></a></h3><p class="ds">Brain'e açılan Android ana ekranı. Kendi kendini günceller.</p><p class="st">ÇALIŞIYOR</p></li>
+          <li><p class="was"><s>WIDGET</s> VARDI</p><h3 class="nm"><a class="go" href="launcher.html">Mosaic <span aria-hidden="true">→</span></a></h3><p class="ds">Applet motoru. Bir kere tarif et; telefonda, masaüstünde, sohbette çizilsin.</p><p class="st">ÇALIŞIYOR</p></li>
+          <li><p class="was"><s>MASAÜSTÜ</s> VARDI</p><h3 class="nm"><a class="go" href="ks-shell.html">KS Shell <span aria-hidden="true">→</span></a></h3><p class="ds">Hyprland üstünde kendi masaüstüm. Rengini duvar kâğıdından alır.</p><p class="st">YAPIMDA</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="cell f-ink" style="--c:0;--r:1;--pl:calc(var(--bx) + var(--T) + clamp(20px,3.4cqw,52px))" data-label="LABORATUVAR, DEVAM // 続き" data-tone="ink" aria-labelledby="t4">
+      <div class="ghost px" style="--k:.3;--m:-16px;right:-4cqw;top:-8cqh" aria-hidden="true">04</div>
+      <p class="lab" id="t4">04 — LAB, DEVAM // 続き</p>
+      <div class="body">
+        <ol class="rows" start="5" style="--nw:8.4">
+          <li><p class="was"><s>TASARIM DİLİ</s> VARDI</p><h3 class="nm">Katakana Supergraphics</h3><p class="ds">Şu an içinde dolaştığın dil. Kutu yok, tek kırmızı, kenardan taşan rakamlar.</p><p class="st">HER YERDE</p></li>
+          <li><p class="was"><s>PROGRAMLAMA DİLİ</s> VARDI</p><h3 class="nm">DIL</h3><p class="ds">“DIL Is a Language.” Sıfırdan yazdığım programlama dili.</p><p class="st">TASLAK</p></li>
+          <li><p class="was"><s>RADYO</s> VARDI</p><h3 class="nm">Büyülü Radyo</h3><p class="ds">Ne çalacağına karışamadığım radyo. Bilerek öyle.</p><p class="st">YAYINDA</p></li>
+          <li><p class="was"><s>UYGULAMA MENÜSÜ</s> VARDI</p><h3 class="nm"><a class="go" href="sokak.html">Mahou Shoutengai <span aria-hidden="true">→</span></a></h3><p class="ds">Servislerime üç boyutlu bir çarşı. Her vitrin bir uygulamanın canlı hali.</p><p class="st">YAPIMDA</p></li>
+        </ol>
+        <p class="mono">LİSTEYE SIĞMAYANLAR: MML · MAAMUT95</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="cell f-red" style="--c:1;--r:1" data-label="MOTTO // 標語" data-tone="disc" aria-labelledby="t5">
+      <div class="ghost px" style="--k:.3;--m:-16px;right:6cqw;top:-8cqh" aria-hidden="true">05</div>
+      <div class="body" style="align-items:center">
+        <div style="display:flex;flex-direction:column;gap:clamp(10px,2.4cqh,26px)">
+          <p class="lab in">05 — MOTTO // 標語</p>
+          <h2 class="xl px" id="t5" style="--k:-.1;--m:10px">iyi bir sistem<br>senden bir şey<br>istemez<span style="color:#f1ebdf">.</span></h2>
+          <p class="mono">良いシステムは何も求めない。</p>
+          <p class="copy" style="font-size:clamp(13.5px,1.1cqw,16px);max-width:34ch">† Benimkiler her gün bir şey istiyor. Üzerinde çalışıyorum.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="cell" style="--c:2;--r:1" data-label="MESAİ // 勤務" data-tone="ink" data-tone-narrow="paper" aria-labelledby="t6">
+      <div class="split">
+        <div class="half">
+          <div class="kana px" style="--k:-.18;--m:20px" aria-hidden="true">昼</div>
+          <p class="lab in">GÜNDÜZ // 昼</p>
+          <h2 class="l ch" id="t6">Sistem mühendisi.</h2>
+          <p class="copy">On yıldır kurumsal sistemlere bakıyorum. Uzmanlığım e-posta arşivi: Veritas Enterprise Vault. İşimi iyi yaptığım günlerde kimse fark etmez.</p>
+        </div>
+        <div class="half f-ink">
+          <div class="kana px" style="--k:-.18;--m:20px" aria-hidden="true">夜</div>
+          <p class="lab in">GECE // 夜</p>
+          <h2 class="l ch">Yine sistem mühendisi.</h2>
+          <p class="copy">Mesai bitiyor, aynı işi kendi sunucularımda yapıyorum. Bu sefer kimse istemedi, kimse ödemiyor, kesinti olursa şikâyet edecek tek kişi benim.</p>
+        </div>
+      </div>
+      <p class="lab">06 — MESAİ // 勤務</p>
+    </section>
+
+    <!-- 07 -->
+    <section class="cell f-ink" style="--c:2;--r:2;--pr:calc(var(--bx) + var(--T) + clamp(20px,3.4cqw,52px))" data-label="MESAİ DIŞI // 余暇" data-tone="ink" aria-labelledby="t7">
+      <div class="ghost px" style="--k:.3;--m:-16px;left:-4cqw;top:-8cqh" aria-hidden="true">07</div>
+      <div class="kana px" style="--k:-.22;--m:26px;right:calc(var(--pr) + 1cqw);top:14cqh" aria-hidden="true">アニメ</div>
+      <p class="lab">07 — MESAİ DIŞI // 余暇</p>
+      <div class="body">
+        <h2 class="xl ch px" id="t7" style="--k:-.1;--m:10px">15 yıldır<br>anime<br>izliyorum<span class="dot">.</span></h2>
+        <p class="copy">Geçmedi. Çevremdekiler beni anime ve Japonya'yla tanır; bu sayfadaki katakananın sebebi de o.</p>
+        <a class="inl" href="https://youtube.com/buyulumahmut/">mahmut the magical. <small>YOUTUBE ↗</small></a>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="cell" style="--c:1;--r:2" data-label="KANALLAR // 連絡先" data-tone="paper" aria-labelledby="t8">
+      <div class="ghost px" style="--k:.3;--m:-16px;right:-4cqw;top:-8cqh" aria-hidden="true">08</div>
+      <p class="lab" id="t8">08 — KANALLAR // 連絡先</p>
+      <div class="body">
+        <nav class="lks" aria-label="Kanallar">
+          <a class="lk" href="https://blog.serhatgulasti.com"><span class="w">yazılar.</span><span class="k">ブログ</span><span class="u">blog.serhatgulasti.com ↗</span></a>
+          <a class="lk" href="https://git.serhatgulasti.com/serhatgulasti"><span class="w">kod.</span><span class="k">コード</span><span class="u">git.serhatgulasti.com ↗</span></a>
+          <a class="lk" href="https://youtube.com/buyulumahmut/"><span class="w">video.</span><span class="k">ビデオ</span><span class="u">youtube.com/buyulumahmut ↗</span></a>
+          <a class="lk" href="https://www.linkedin.com/in/serhatgulasti/"><span class="w">ben kimim?</span><span class="k">私は誰</span><span class="u">linkedin.com/in/serhatgulasti ↗</span></a>
+          <a class="lk" href="mailto:hi@serhatgulasti.com"><span class="w">posta.</span><span class="k">メール</span><span class="u">hi@serhatgulasti.com</span></a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="cell" style="--c:0;--r:2" data-label="SON // おわり" data-tone="paper" aria-labelledby="t9">
+      <div class="ghost px" style="--k:.3;--m:-16px;right:-4cqw;top:-8cqh" aria-hidden="true">09</div>
+      <div class="kana px" style="--k:-.22;--m:26px;right:calc(var(--px) + 1cqw);top:16cqh" aria-hidden="true">おわり</div>
+      <p class="lab">09 — SON // おわり</p>
+      <div class="body">
+        <h2 class="xl ch px" id="t9" style="--k:-.1;--m:10px">Bir kere<br>daha kaydır<span class="dot">.</span></h2>
+        <p class="copy">Dokuz karedir aynı çizgiyi takip ediyorsun. Neyi çizdiğine bir de uzaktan bak.</p>
+        <p class="mono">KATAKANA SUPERGRAPHICS İLE DİZİLDİ · BU SAYFADA KUTU KULLANILMAMIŞTIR<span class="hide-s"> · RENK KAYMASI KASITLIDIR</span> · © 2026 SERHAT GÜLAŞTI</p>
+      </div>
+    </section>
+
+    <!-- çizgi: sağdan girer, üç satırı dolaşır, soldan çıkar -->
+    <div aria-hidden="true">
+      <div class="bh" style="left:calc(var(--bx) + var(--B) - 1px);width:calc(330cqw - var(--bx) - var(--B) + 1px);top:var(--by)"></div>
+      <div class="bc" style="left:var(--bx);top:var(--by);background:radial-gradient(circle at 100% 100%,var(--ring-a))"></div>
+      <div class="bv" style="left:var(--bx);top:calc(var(--by) + var(--B) - 1px);height:calc(100cqh + var(--T) - var(--B) * 2 + 2px)"></div>
+      <div class="bc" style="left:var(--bx);top:calc(var(--by) + 100cqh + var(--T) - var(--B));background:radial-gradient(circle at 100% 0%,var(--ring-a))"></div>
+      <div class="bh rev" style="left:calc(var(--bx) + var(--B) - 1px);width:calc(300cqw - var(--bx) * 2 - var(--B) * 2 + 2px);top:calc(var(--by) + 100cqh)"></div>
+      <div class="bc" style="left:calc(300cqw - var(--bx) - var(--B));top:calc(var(--by) + 100cqh);background:radial-gradient(circle at 0% 100%,var(--ring-b))"></div>
+      <div class="bv" style="left:calc(300cqw - var(--bx) - var(--T));top:calc(var(--by) + 100cqh + var(--B) - 1px);height:calc(100cqh + var(--T) - var(--B) * 2 + 2px)"></div>
+      <div class="bc" style="left:calc(300cqw - var(--bx) - var(--B));top:calc(var(--by) + 200cqh + var(--T) - var(--B));background:radial-gradient(circle at 0% 0%,var(--ring-b))"></div>
+      <div class="bh" style="left:-30cqw;width:calc(330cqw - var(--bx) - var(--B) + 1px);top:calc(var(--by) + 200cqh)"></div>
+
+      <i class="reg" style="left:100cqw;top:100cqh"></i>
+      <i class="reg" style="left:200cqw;top:100cqh"></i>
+      <i class="reg" style="left:100cqw;top:200cqh"></i>
+      <i class="reg" style="left:200cqw;top:200cqh"></i>
+
+      <i class="cm h" style="left:-7cqh;top:0"></i><i class="cm v" style="left:0;top:-7cqh"></i>
+      <i class="cm h" style="left:calc(300cqw + 2cqh);top:0"></i><i class="cm v" style="left:calc(300cqw - 5px);top:-7cqh"></i>
+      <i class="cm h" style="left:-7cqh;top:calc(300cqh - 5px)"></i><i class="cm v" style="left:0;top:calc(300cqh + 2cqh)"></i>
+      <i class="cm h" style="left:calc(300cqw + 2cqh);top:calc(300cqh - 5px)"></i><i class="cm v" style="left:calc(300cqw - 5px);top:calc(300cqh + 2cqh)"></i>
+
+      <p class="slug s1">SERHATGULASTI.COM · TABAKA 1/1<span class="hide-s"> · 3×3 · 全体図</span></p>
+      <p class="slug s2">Çizgi bir S'ydi<span class="dot">.</span></p>
+      <p class="slug s3"><span class="hide-s">SはセルハトのS · </span>BİR KAREYE DOKUN, ORAYA GİT</p>
     </div>
-  </body>
+  </main>
+
+  <div id="grain" aria-hidden="true"></div>
+</div>
+
+<div id="track" aria-hidden="true">
+  <div class="snap" id="isim"></div>
+  <div class="snap" id="tez"></div>
+  <div class="snap" id="lab"></div>
+  <div class="snap" id="lab-devam"></div>
+  <div class="snap" id="motto"></div>
+  <div class="snap" id="mesai"></div>
+  <div class="snap" id="mesai-disi"></div>
+  <div class="snap" id="kanallar"></div>
+  <div class="snap" id="son"></div>
+  <div class="snap" id="tamami"></div>
+</div>
+</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var scroller = document.getElementById('scroller');
+  var stage = document.getElementById('stage');
+  var world = document.getElementById('world');
+  var hud = document.getElementById('hud');
+  var here = document.getElementById('here');
+  var hereSr = document.getElementById('here-sr');
+  var cells = Array.prototype.slice.call(world.querySelectorAll('.cell'));
+  var snaps = Array.prototype.slice.call(document.querySelectorAll('.snap'));
+  var dots = Array.prototype.slice.call(document.querySelectorAll('#map a'));
+  var N = cells.length;            // 9 kare; N numaralı durak tam sayfa görünümü
+  var ZOOM = 0.29;                 // tam sayfada tabakanın ölçeği
+  var C = cells.map(function (c) {
+    return [parseFloat(c.style.getPropertyValue('--c')) + 0.5, parseFloat(c.style.getPropertyValue('--r')) + 0.5];
+  });
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var coarse = window.matchMedia('(pointer: coarse)');
+
+  // her karenin parallax katmanları; katsayılar bir kere okunur
+  var layers = cells.map(function (c) {
+    return Array.prototype.slice.call(c.querySelectorAll('.px')).map(function (el) {
+      return { el: el, k: parseFloat(el.style.getPropertyValue('--k')) || 0, m: parseFloat(el.style.getPropertyValue('--m')) || 0, t: null };
+    });
+  });
+
+  var W = 1, H = 1, target = 0, shown = 0, raf = 0;
+  var mx = 0, my = 0, tmx = 0, tmy = 0, active = -1, seen = 0, moving = false, liveKey = '';
+
+  function ease(t) { return t * t * (3 - 2 * t); }
+  function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  function measure() { W = scroller.clientWidth || 1; H = scroller.clientHeight || 1; }
+  function readTarget() { target = clamp(scroller.scrollTop / H, 0, N); }
+
+  function toneFor(i) {
+    if (i >= N) return 'paper';
+    var c = cells[i], t = c.dataset.tone || 'paper';
+    if (t === 'disc') {
+      var r = (W <= 900 ? 0.5 : 0.56) * H, dx = W / 2 - 60, dy = H / 2 - 40;
+      return dx * dx + dy * dy < r * r ? 'red' : 'paper';
+    }
+    if (c.dataset.toneNarrow && W <= 720) return c.dataset.toneNarrow;
+    return t;
+  }
+
+  function setActive(i) {
+    if (i === active) return;
+    active = i;
+    seen = Math.max(seen, i);
+    dots.forEach(function (d, k) {
+      d.classList.toggle('on', k === i);
+      d.classList.toggle('seen', k <= seen);
+      if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+    });
+    stage.classList.toggle('ov', i >= N);
+    hud.dataset.tone = toneFor(i);
+    here.textContent = i >= N ? '3 × 3' : pad(i + 1) + ' / ' + pad(N);
+    hereSr.textContent = i >= N ? 'Tam sayfa' : pad(i + 1) + ' — ' + cells[i].dataset.label;
+  }
+
+  function setT(L, v) { if (L.t !== v) { L.el.style.transform = v; L.t = v; } }
+
+  // yalnız yakın karelerin katmanları GPU'ya alınır; geri kalanı düz boyanır
+  function useLive(a, b) {
+    var key = a + ':' + b;
+    if (key === liveKey) return;
+    liveKey = key;
+    layers.forEach(function (arr, ci) {
+      var on = ci >= a && ci <= b;
+      arr.forEach(function (L) { L.el.classList.toggle('lv', on); });
+    });
+  }
+
+  function render() {
+    var p = shown, cx, cy, s = 1, i, f, c, j, L, x, y;
+    if (p <= N - 1) {
+      i = clamp(Math.floor(p), 0, N - 2); f = ease(p - i);
+      cx = C[i][0] + (C[i + 1][0] - C[i][0]) * f;
+      cy = C[i][1] + (C[i + 1][1] - C[i][1]) * f;
+      useLive(i - 1, i + 2);
+      if (!reduce.matches) {
+        // ekranda aynı anda en fazla iki kare görünür; yalnız onları hesapla
+        for (c = i; c <= i + 1; c++) {
+          for (j = 0; j < layers[c].length; j++) {
+            L = layers[c][j];
+            x = (cx - C[c][0]) * L.k * W + mx * L.m;
+            y = (cy - C[c][1]) * L.k * H + my * L.m;
+            setT(L, 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)');
+          }
+        }
+      }
+    } else {
+      f = ease(clamp(p - (N - 1), 0, 1));
+      cx = C[N - 1][0] + (1.5 - C[N - 1][0]) * f;
+      cy = C[N - 1][1] + (1.5 - C[N - 1][1]) * f;
+      s = Math.pow(ZOOM, f);
+      for (c = 0; c < N; c++) for (j = 0; j < layers[c].length; j++) setT(layers[c][j], '');
+    }
+    world.style.transform = 'translate3d(' + (W / 2 - s * cx * W).toFixed(1) + 'px,' + (H / 2 - s * cy * H).toFixed(1) + 'px,0) scale(' + s.toFixed(4) + ')';
+  }
+
+  function frame() {
+    raf = 0;
+    // dokunmatikte kaydırma zaten yumuşak; üstüne gecikme eklemiyoruz
+    var calm = reduce.matches || coarse.matches;
+    var d = target - shown;
+    shown = (calm || Math.abs(d) < 0.0006) ? target : shown + d * 0.17;
+    if (calm) { mx = my = 0; } else { mx += (tmx - mx) * 0.1; my += (tmy - my) * 0.1; }
+    var mv = !calm && Math.abs(d) > 0.12;
+    if (mv !== moving) { moving = mv; stage.classList.toggle('mv', mv); }
+    render();
+    setActive(Math.round(shown));
+    if (shown !== target || moving || (!calm && (Math.abs(tmx - mx) > 0.003 || Math.abs(tmy - my) > 0.003))) kick();
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+
+  function go(i) {
+    i = clamp(i, 0, N);
+    scroller.scrollTo({ top: i * H, behavior: reduce.matches ? 'auto' : 'smooth' });
+  }
+
+  scroller.addEventListener('scroll', function () { readTarget(); kick(); }, { passive: true });
+  window.addEventListener('resize', function () { measure(); readTarget(); shown = target; active = -1; kick(); });
+  stage.addEventListener('scroll', function () { stage.scrollTop = 0; stage.scrollLeft = 0; });
+
+  stage.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch' || reduce.matches || coarse.matches) return;
+    tmx = (e.clientX / W) * 2 - 1; tmy = (e.clientY / H) * 2 - 1; kick();
+  }, { passive: true });
+
+  dots.forEach(function (d, k) {
+    d.addEventListener('click', function (e) { e.preventDefault(); go(k); });
+  });
+
+  // tam sayfadayken bir kareye dokunmak oraya götürür
+  world.addEventListener('click', function (e) {
+    if (!stage.classList.contains('ov')) return;
+    var c = e.target.closest ? e.target.closest('.cell') : null;
+    e.preventDefault();
+    if (c) go(cells.indexOf(c));
+  }, true);
+
+  // klavyeyle bir bağlantıya gelince kamera o kareye gider
+  world.addEventListener('focusin', function (e) {
+    var c = e.target.closest ? e.target.closest('.cell') : null;
+    if (!c) return;
+    var i = cells.indexOf(c);
+    if (Math.round(target) !== i) go(i);
+  });
+
+  window.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var t = e.target, cur = Math.round(target), n = null;
+    if (t && t.closest && t.closest('input,textarea,select,[contenteditable]')) return;
+    switch (e.key) {
+      case 'ArrowDown': case 'ArrowRight': case 'PageDown': n = cur + 1; break;
+      case 'ArrowUp': case 'ArrowLeft': case 'PageUp': n = cur - 1; break;
+      case ' ': if (t && t.closest && t.closest('a,button')) return; n = cur + (e.shiftKey ? -1 : 1); break;
+      case 'Home': n = 0; break;
+      case 'End': n = N; break;
+    }
+    if (n === null) return;
+    e.preventDefault(); go(n);
+  });
+
+  // kontrollü kararsızlık: durunca arada bir renk kaydı kayar, geri oturur
+  setInterval(function () {
+    if (reduce.matches || document.hidden || shown !== target) return;
+    var c = cells[Math.round(shown)];
+    if (!c) return;
+    c.classList.add('slip');
+    setTimeout(function () { c.classList.remove('slip'); }, 480);
+  }, 6800);
+
+  // film greni
+  try {
+    var cv = document.createElement('canvas'); cv.width = cv.height = 128;
+    var g = cv.getContext('2d'), im = g.createImageData(128, 128), px = im.data, k, n;
+    for (k = 0; k < px.length; k += 4) { n = (Math.random() * 255) | 0; px[k] = px[k + 1] = px[k + 2] = n; px[k + 3] = 24; }
+    g.putImageData(im, 0, 0);
+    document.getElementById('grain').style.backgroundImage = 'url(' + cv.toDataURL() + ')';
+  } catch (err) {}
+
+  measure();
+  var h = (location.hash || '').slice(1), hi = -1;
+  snaps.forEach(function (s, k) { if (s.id === h) hi = k; });
+  if (hi > 0) scroller.scrollTop = hi * H;
+  readTarget(); shown = target; render(); setActive(Math.round(shown));
+})();
+</script>
+</body>
 </html>

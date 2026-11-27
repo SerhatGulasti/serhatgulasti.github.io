@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>KS Shell · serhat gülaştı.</title>
+<meta name="description" content="KS Shell: kendi tasarım dilimle kurduğum Linux masaüstü. Renk duvar kâğıdından gelir, karakter değişmez.">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@900&family=Dela+Gothic+One&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Plan: kapağın dili, ama okumak için. Tek sütun, kutu yok; bölümleri mono etiketler ve boşluk ayırır.
+     Hareket yok, dev yazı yalnızca başlıkta ve alıntıda. */
+  --paper:#f1ebdf; --ink:#141210; --red:#e63946; --red-t:#bf2733;
+  --mute:#575149; --rule:rgba(20,18,16,.18); --ghost:rgba(20,18,16,.06);
+  --b1:#e63946; --b2:#f08a24; --b3:#f2c230; --b4:#3a9d5d; --b5:#2b6cb0; --b6:#6b4c9a;
+  --cyan:rgba(0,168,220,.42); --mag:rgba(230,57,70,.5);
+  --f-disp:'Sofia Sans Extra Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;
+  --f-kana:'Dela Gothic One','Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif;
+  --f-mono:'IBM Plex Mono','IBM Plex Sans JP',ui-monospace,Menlo,Consolas,monospace;
+  --f-body:'IBM Plex Sans','IBM Plex Sans JP',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --gut:clamp(20px,6vw,112px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#141210; --ink:#f1ebdf; --red-t:#f25c68; --mute:#b9b0a1; --rule:rgba(241,235,223,.2); --ghost:rgba(241,235,223,.06);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141210; --ink:#f1ebdf; --red-t:#f25c68; --mute:#b9b0a1; --rule:rgba(241,235,223,.2); --ghost:rgba(241,235,223,.06);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--red);color:#f1ebdf}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red-t);outline-offset:4px}
+h1,h2,p,figure,blockquote,dl,dd,ul{margin:0}
+img{max-width:100%;height:auto;display:block}
+
+.band{height:10px;background:linear-gradient(to right,var(--b1) 0 16.667%,var(--b2) 0 33.333%,var(--b3) 0 50%,var(--b4) 0 66.667%,var(--b5) 0 83.333%,var(--b6) 0)}
+.mono,.lab{font:500 12px/1.5 var(--f-mono);letter-spacing:.18em;text-transform:uppercase}
+.mono{color:var(--mute);font-weight:400}
+.lab{color:var(--red-t)}
+.dot{color:var(--red)}
+
+.top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 24px;padding:20px var(--gut)}
+.top a{text-decoration:none}
+.top a:hover{color:var(--red-t)}
+
+main{padding:0 var(--gut)}
+.wrap{max-width:1180px;margin:0 auto}
+.col{max-width:65ch}
+
+/* ---------- başlık ---------- */
+.hero{position:relative;padding:clamp(40px,10vh,120px) 0 clamp(56px,10vh,112px);overflow:hidden;overflow:clip}
+.ghost{position:absolute;right:-2vw;top:-4vh;font:900 clamp(220px,44vw,620px)/.78 var(--f-disp);color:var(--ghost);pointer-events:none;user-select:none;z-index:-1}
+.kana{position:absolute;right:clamp(0px,3vw,48px);top:clamp(32px,9vh,110px);writing-mode:vertical-rl;font:400 clamp(44px,7vw,104px)/1 var(--f-kana);color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--ink) 45%,transparent);pointer-events:none;user-select:none}
+h1{font:900 clamp(72px,15vw,232px)/.8 var(--f-disp);letter-spacing:-.01em;margin:20px 0 clamp(28px,5vh,48px);text-shadow:-2px 0 var(--cyan),2px 0 var(--mag);text-wrap:balance;padding-right:clamp(48px,9vw,120px)}
+.why{font:500 clamp(20px,2.4vw,30px)/1.35 var(--f-body);max-width:28ch}
+.punch{font:900 clamp(56px,10vw,150px)/.85 var(--f-disp);margin:clamp(12px,2vh,20px) 0 24px}
+
+/* ---------- bölümler ---------- */
+section.s{padding:clamp(56px,9vh,104px) 0;border-top:1px solid var(--rule)}
+h2{font:900 clamp(44px,6.4vw,96px)/.88 var(--f-disp);margin:14px 0 clamp(20px,3vh,32px);text-wrap:balance}
+.col p + p{margin-top:1em}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(32px,5vh,56px);padding:0}
+.stats div{border-top:1px solid var(--rule);padding-top:12px}
+.stats dt{font:900 clamp(56px,8vw,112px)/.85 var(--f-disp);font-variant-numeric:tabular-nums}
+.stats div:last-child dt{color:var(--red)}
+.stats dd{margin-top:8px}
+
+/* ekran görüntüleri: köşe işaretleriyle, kutusuz */
+.shot{position:relative;margin:clamp(32px,5vh,56px) 0 0;padding:14px}
+.shot a{display:block}
+.shot img{width:100%}
+.shot i{position:absolute;width:18px;height:18px;border:0 solid var(--red)}
+.shot .tl{left:0;top:0;border-width:1.5px 0 0 1.5px}
+.shot .tr{right:0;top:0;border-width:1.5px 1.5px 0 0}
+.shot .bl{left:0;bottom:0;border-width:0 0 1.5px 1.5px}
+.shot .br{right:0;bottom:0;border-width:0 1.5px 1.5px 0}
+.letter{display:none}
+.letter{margin-top:clamp(28px,4vh,40px);padding:20px 0 4px;border-top:1.5px solid var(--red);font-size:15.5px;line-height:1.55;max-width:65ch}
+.letter .hd{margin-bottom:14px}
+.letter p + p{margin-top:.8em}
+figcaption{margin-top:14px;max-width:65ch;font-size:15px;line-height:1.5;color:var(--mute)}
+figcaption b{color:var(--ink);font-weight:500}
+
+blockquote{margin:clamp(48px,8vh,88px) 0 0}
+blockquote p{max-width:13em;font:900 clamp(40px,5.6vw,84px)/.92 var(--f-disp);text-wrap:balance}
+blockquote p::before{content:"“";color:var(--red)}
+blockquote p::after{content:"”";color:var(--red)}
+.cite{margin-top:20px;max-width:52ch;font-size:15px;line-height:1.5;color:var(--mute)}
+.after{margin-top:clamp(32px,5vh,48px);font:500 clamp(20px,2.2vw,26px)/1.4 var(--f-body);max-width:32ch}
+
+.parts{list-style:none;padding:0;max-width:80ch}
+.parts li{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:4px 32px;padding:16px 0;border-top:1px solid var(--rule)}
+.parts li:last-child{border-bottom:1px solid var(--rule)}
+.parts .mono{padding-top:4px}
+
+.state{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;margin-bottom:20px}
+.state b{font:900 clamp(28px,3.4vw,44px)/1 var(--f-disp);color:var(--red-t)}
+
+.foot{padding:clamp(48px,8vh,88px) var(--gut) 32px}
+.next{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:16px 32px;padding-bottom:40px}
+.next a{font:900 clamp(36px,5vw,72px)/.9 var(--f-disp);text-decoration:none}
+.next a:hover,.next a:focus-visible{color:var(--red-t);text-shadow:-5px 0 var(--cyan),5px 0 var(--mag)}
+.sign{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding-top:16px}
+
+@media (max-width:720px){
+  body{font-size:16px}
+  .stats{grid-template-columns:1fr;gap:0}
+  .stats div{display:flex;align-items:baseline;gap:16px;padding:12px 0}
+  .stats dd{margin:0}
+  .parts li{grid-template-columns:1fr}
+  .shot{padding:10px}
+  .shot.wide{display:none}
+  .letter{display:block}
+}
+
+/* duvar kâğıdı değiştirici */
+.swap{display:grid}
+.swap img{grid-area:1/1}
+.swap .b{opacity:0;transition:opacity 1.4s ease}
+.swap.on .b{opacity:1}
+.swapbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:18px}
+.pip{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:10px;vertical-align:1px}
+.side{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start;margin-top:clamp(32px,5vh,56px)}
+.side .shot{margin:0}
+.keys{list-style:none;padding:0}
+.keys li{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:4px 24px;padding:12px 0;border-top:1px solid var(--rule)}
+.keys li:last-child{border-bottom:1px solid var(--rule)}
+.keys .mono{padding-top:3px}
+@media (max-width:720px){
+  .side{grid-template-columns:1fr}
+  .side .shot{max-width:280px}
+  .keys li{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.swap .b{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="band" aria-hidden="true"></div>
+<header class="top">
+  <a class="mono" href="index.html">← serhat gülaştı. // 表紙</a>
+  <span class="mono">PROJE 03 / 04</span>
+</header>
+
+<main>
+<div class="wrap">
+
+  <section class="hero" aria-labelledby="title">
+    <div class="ghost" aria-hidden="true">03</div>
+    <div class="kana" aria-hidden="true">シェル</div>
+    <p class="lab">KS SHELL // カタカナ・シェル</p>
+    <h1 id="title">KS Shell</h1>
+    <p class="why">“Bana ait bir görsel tarz ile bana beni anlatan bir Linux ortamı istedim.”</p>
+    <p class="punch">Renk değişir, karakter değişmez<span class="dot">.</span></p>
+    <p class="mono">KS: KATAKANA SUPERGRAPHICS, KENDİ TASARIM DİLİM. BU SİTE DE ONUNLA YAPILDI.</p>
+  </section>
+
+  <section class="s" aria-labelledby="h-renk">
+    <p class="lab">01 — DUVAR KÂĞIDI // 壁紙</p>
+    <h2 id="h-renk">Duvar kâğıdını değiştir, masaüstü ona uysun<span class="dot">.</span></h2>
+    <div class="col">
+      <p>Bütün renkler o anki duvar kâğıdından türüyor; telefonlardaki gibi. Düzen, tipografi ve çizgiler ise hep aynı kalıyor. Bir tasarım dilinin tek bir renk paletine bağlı kalmadan da kendisi olabildiğini görmek istedim.</p>
+    </div>
+    <figure>
+      <div class="shot swap" id="swap">
+        <img class="a" src="img/ks-turuncu.webp" width="1600" height="900" alt="KS Shell, gün batımında bir orman duvar kâğıdıyla: üst çubuk, terminal çerçevesi ve vurgular turuncu tonlarda.">
+        <img class="b" src="img/ks-mavi.webp" width="1600" height="900" alt="Aynı masaüstü mavi bir duvar kâğıdıyla: üst çubuk ve terminal çerçevesi maviye dönmüş, sağda Kiosk paneli açık.">
+        <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+      </div>
+      <div class="swapbar">
+        <span class="mono"><span class="pip" aria-hidden="true"></span><span id="swl">DUVAR KÂĞIDI: GÜN BATIMI</span></span>
+      </div>
+      <figcaption><b>Aynı masaüstü, iki duvar kâğıdı.</b> Ayarlarda tek bir renk seçmedim; hepsi duvardan geldi. Mavide sağ tarafta Kiosk da açık.</figcaption>
+    </figure>
+  </section>
+
+  <section class="s" aria-labelledby="h-kiosk">
+    <p class="lab">02 — KIOSK // 売店</p>
+    <h2 id="h-kiosk">Sağ kenarda bir büfe<span class="dot">.</span></h2>
+    <div class="col">
+      <p>Kiosk, masaüstünün sağından açılan panel. İçindeki her şey Mosaic applet'i; Brain'de onaylanan applet buraya kendiliğinden geliyor.</p>
+    </div>
+    <div class="side">
+      <figure>
+        <div class="shot">
+          <img src="img/ks-kiosk.webp" width="336" height="938" alt="Kiosk paneli: çalan bölüm, ses düzeyi, kollar, duvar kâğıdı ayarı, ağ bağlantıları, Claude kullanım sınırları ve uygulama deposu, alt alta.">
+          <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+        </div>
+      </figure>
+      <ul class="keys" aria-label="Kiosk'taki parçalar">
+        <li><span class="mono">NOW PLAYING // 再生中</span><span>O an ne çalıyorsa.</span></li>
+        <li><span class="mono">VOLUME // 音量</span><span>Ses düzeyi ve hangi hoparlörden çıktığı.</span></li>
+        <li><span class="mono">LEVERS // てこ</span><span>Tek dokunuşluk modlar: sessiz, oyun, gece, uyanık, loş.</span></li>
+        <li><span class="mono">WALLPAPER // 壁紙</span><span>Duvar kâğıdı ve renklerin ondan nasıl türetileceği.</span></li>
+        <li><span class="mono">LINES // 路線</span><span>Kablolu ağ ve Bluetooth.</span></li>
+        <li><span class="mono">CLAUDE // クロード</span><span>Claude kullanım sınırlarımdan ne kadarını yaktığım. Evet, bunu da izliyorum.</span></li>
+        <li><span class="mono">DEPOT // 車庫</span><span>Sık açtığım uygulamalar.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="h-sicil">
+    <p class="lab">03 — SİCİL // 記録</p>
+    <h2 id="h-sicil">Her paketin bir sicili var<span class="dot">.</span></h2>
+    <div class="col">
+      <p>Terminalde açık olan Sicil, kendi yazdığım küçük bir araç. Her gün kurulu paketlerimi bilinen güvenlik açıklarına karşı tarıyor. Yanındaki Yoklama da hangi paketi en son ne zaman kullandığımı tutuyor; uzun süredir dokunmadığım ne varsa kaldırılmaya aday.</p>
+      <p>Ekrandaki liste "doğrulanamayanlar": kayıt eski, kurulu sürüm ondan daha yeni. Yani alarm değil, not.</p>
+    </div>
+    <figure class="shot" style="max-width:980px">
+      <img src="img/ks-sicil.webp" width="1150" height="933" alt="Terminalde 'sicil report' çıktısı: son çalışma zamanı, kırmızı uyarı yok, bir paket için sarı not ve doğrulanamayan kayıtların listesi.">
+      <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+    </figure>
+    <figcaption><b>sicil report.</b> Kırmızı: yok. Bir sistem mühendisinin evde de yapmadan duramadığı şey.</figcaption>
+  </section>
+
+  <section class="s" aria-labelledby="h-kaput">
+    <p class="lab">04 — KAPUTUN ALTI // 仕組み</p>
+    <h2 id="h-kaput">Merak edenler için<span class="dot">.</span></h2>
+    <ul class="parts">
+      <li><span class="mono">DAĞITIM</span><span>CachyOS, Arch tabanlı.</span></li>
+      <li><span class="mono">PENCERELER</span><span>Hyprland.</span></li>
+      <li><span class="mono">ARAYÜZ</span><span>Quickshell: üst çubuk, Kiosk, kilit ekranı ve güç menüsü kendi yazdığım parçalar. Dili İngilizce.</span></li>
+      <li><span class="mono">RENK</span><span>Duvar kâğıdından türetilen ton paleti; elle seçilmiş renk yok.</span></li>
+      <li><span class="mono">YAMALAR</span><span>Claude'un masaüstü uygulamasını bile aynı dile soktum; her güncellemeden sonra yama kendiliğinden yeniden uygulanıyor.</span></li>
+      <li><span class="mono">GELİŞTİRME</span><span>Önce tuvalde tasarlıyorum, sonra Claude Code'a yaptırıyorum.</span></li>
+    </ul>
+  </section>
+
+  <section class="s" aria-labelledby="h-durum">
+    <p class="lab">05 — DURUM // 状況</p>
+    <h2 id="h-durum">İçinde yaşıyorum<span class="dot">.</span></h2>
+    <div class="state"><b>ÇALIŞIYOR</b><span class="mono">+ PARÇA PARÇA BÜYÜYOR</span></div>
+    <div class="col">
+      <p>Bunu bir işletim sistemi projesine çevirmiyorum; her seferinde tek bir parça ekliyorum. Ayar dosyalarını bittiğinde paylaşmayı planlıyorum.</p>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav class="next" aria-label="Sayfalar">
+      <a href="launcher.html">← launcher.</a>
+      <a href="sokak.html">mahou shoutengai →</a>
+    </nav>
+    <div class="band" aria-hidden="true"></div>
+    <div class="sign mono"><span>MAGICAL COMPUTER LAB · 魔法計算機研究所</span><span>© 2026 SERHAT GÜLAŞTI</span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // duvar kâğıdı kendi kendine değişir; hareket azaltılmışsa durur
+  var box = document.getElementById('swap'), lab = document.getElementById('swl');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  setInterval(function () {
+    if (still.matches || document.hidden) return;
+    var on = !box.classList.contains('on');
+    box.classList.toggle('on', on);
+    lab.textContent = on ? 'DUVAR KÂĞIDI: MAVİ' : 'DUVAR KÂĞIDI: GÜN BATIMI';
+  }, 4200);
+})();
+</script>
+</body>
+</html>
