@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>serhat gülaştı. · YK</title>
+<meta name="description" content="serhat gülaştı. your local annoying it guy. Saçak yazısıyla.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* YK: aynı dokuz kare, bu sefer saçak yazısıyla ve tek bir ipe dizili.
+     Okuma yönü yukarıdan aşağı; arkadaki dev ip uzaktan bakınca bir isim. */
+  --paper:#f1ebdf; --ink:#141210;
+  --red:#e63946; --red-t:#bf2733;
+  --mute:#575149;
+  --b1:#e63946; --b2:#f08a24; --b3:#f2c230; --b4:#3a9d5d; --b5:#2b6cb0; --b6:#6b4c9a;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --pad:clamp(20px,5vw,80px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#141210; --ink:#f1ebdf; --red-t:#f25c68; --mute:#b9b0a1;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141210; --ink:#f1ebdf; --red-t:#f25c68; --mute:#b9b0a1;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-snap-type:y proximity;background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+::selection{background:var(--red);color:#f1ebdf}
+:focus-visible{outline:2px solid var(--red-t);outline-offset:6px}
+#page{position:relative}
+#defs{position:absolute;width:0;height:0;overflow:hidden}
+.scene{contain:paint;--bg:var(--paper);--fg:var(--ink);--dot:var(--red);position:relative;overflow:hidden;height:100vh;height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--pad) + 72px) var(--pad) var(--pad);background:var(--bg);color:var(--fg)}
+.t-ink,.half.t-ink{--bg:var(--ink);--fg:var(--paper)}
+.half.t-paper{--bg:var(--paper);--fg:var(--ink)}
+.t-disc{--fg:#141210;--dot:#f1ebdf}
+.a-end{justify-content:flex-end}
+.b-left{padding-left:calc(var(--pad) + 34px)}
+.b-right{padding-right:calc(var(--pad) + 34px)}
+.t-disc .blk{align-self:center}
+.disc{position:absolute;left:50%;top:50%;width:min(94vw,120vh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--red)}
+.ip{position:absolute;inset:0;width:100%;height:100%;opacity:.07;color:var(--fg);pointer-events:none}
+#son .ip{opacity:.15}
+.deco{position:absolute;inset:0;pointer-events:none}
+.deco svg{display:block}
+.gw{position:absolute;right:calc(var(--pad) * .7);top:0;color:color-mix(in srgb,var(--fg) 30%,transparent);pointer-events:none}
+.gw svg,.num svg,.blk svg{display:block;overflow:visible}
+.hol{color:var(--bg)}
+.holp{stroke:var(--bg)}
+.dotc{color:var(--dot)}
+.num{position:absolute;z-index:2;left:var(--pad);top:clamp(14px,3vh,32px);color:var(--red)}
+.blk{position:relative;z-index:1}
+.blk a{color:inherit;outline:none}
+.blk a:hover,.blk a:focus-visible{color:var(--red-t)}
+.blk a:focus-visible rect{stroke:var(--red-t);stroke-width:1;stroke-dasharray:2 3}
+.blk .red{color:var(--red)}
+.t-split{padding:0}
+.split{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
+.half{position:relative;overflow:hidden;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;justify-content:center;padding:calc(var(--pad) + 72px) var(--pad) var(--pad)}
+@media (max-width:719px){
+  .gw{color:color-mix(in srgb,var(--fg) 18%,transparent)}
+  .split{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+  .half{padding:calc(var(--pad) + 60px) var(--pad) calc(var(--pad) * .6)}
+  .half + .half{padding-top:calc(var(--pad) * 1.6)}
+}
+#lang{position:fixed;z-index:5;top:clamp(14px,3vh,32px);right:var(--pad);font:500 13px/1.2 var(--f-mono);letter-spacing:.18em;color:var(--ink)}
+#lang[data-tone="ink"]{color:var(--paper)}
+#lang a{color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+#lang a:hover,#lang a:focus-visible{opacity:1;color:var(--red-t)}
+#lang b{font-weight:500;color:var(--red-t)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<nav id="lang" aria-label="Dil"><a href="/" lang="tr" hreflang="tr" title="Türkçe oku">TR</a> · <b aria-current="page">YK</b></nav>
+
+<div id="page">
+  <svg id="defs" aria-hidden="true" focusable="false"></svg>
+  <main id="scenes"></main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- saçak yazısı ----------
+     Ünsüzler ipe dizili boncuk; ünlüler harf değil, ipin bir sonraki boncuğa gidiş yönü.
+     Kalın ünlü sağa, ince sola; geniş uzun, dar kısa adım; yuvarlak ünlüde ip yay çizer.
+     Kelime püskülle biter; noktalama püskülün biçimidir. Sayılar düz sarkan düğümlü iptir. */
+
+  var R = 9, RR = 7.5, NIB = 3.9;
+  var CUTS = {
+    kalem: { sx: 1, dx: 1, jitter: true, wobble: true, copies: 5, sw: 1.5, tw: 1.5, cap: 'round', dot: 2.2 },
+    baski: { sx: 0.6, dx: 0.62, jitter: false, wobble: false, copies: 1, sw: 4.4, tw: 1.8, cap: 'butt', dot: 1.9 }
+  };
+  var CUT = CUTS[(location.search.match(/kesim=(\w+)/) || [])[1]] || CUTS.baski, SX = CUT.sx, COPIES = CUT.copies;
+  var VEL = (SX < 1 ? 9.5 : 11.5) / SX;  // badem daraltmada da yatay kalsın
+  var BACK = 'aıou', FRONT = 'eiöü', LOW = 'aeoö', ROUND = 'oöuü', VOW = BACK + FRONT;
+  var FAM = { lab: [0, 9], den: [1.5, 7.5], pal: [-1.5, 7.5], vel: [0, 11.5] };
+  var CUTSET = function () { FAM.vel[1] = VEL; };
+  var CONS = {
+    p: ['lab', ''], b: ['lab', 'dot'], m: ['lab', 'solid'], f: ['lab', 'wh'], v: ['lab', 'whdot'],
+    t: ['den', ''], d: ['den', 'dot'], n: ['den', 'solid'], s: ['den', 'wh'], z: ['den', 'whdot'],
+    'ç': ['pal', ''], c: ['pal', 'dot'], y: ['pal', 'solid'], 'ş': ['pal', 'wh'], j: ['pal', 'whdot'],
+    k: ['vel', ''], g: ['vel', 'dot'], 'ğ': ['vel', 'whdot']
+  };
+
+  CUTSET();
+  var seed = 1;
+  function rnd() {
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  }
+  function uni(a, b) { return a + (b - a) * rnd(); }
+  function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h; }
+  function f(v) { return String(Math.round(v * 10) / 10); }
+
+  function Pen(cx, cy, rot, sc, sx) {
+    this.cx = cx || 0; this.cy = cy || 0; this.rot = rot || 0; this.sc = sc || 1; this.sx = sx || 1; this.d = [];
+  }
+  Pen.prototype.pt = function (p) {
+    var x = (p[0] - this.cx) * this.sx, y = p[1] - this.cy, c = Math.cos(this.rot), s = Math.sin(this.rot);
+    return f(this.cx + (x * c - y * s) * this.sc) + ' ' + f(this.cy + (x * s + y * c) * this.sc);
+  };
+  Pen.prototype.M = function (p) { this.d.push('M' + this.pt(p)); return this; };
+  Pen.prototype.L = function (p) { this.d.push('L' + this.pt(p)); return this; };
+  Pen.prototype.Q = function (c, p) { this.d.push('Q' + this.pt(c) + ' ' + this.pt(p)); return this; };
+  Pen.prototype.C = function (a, b, p) { this.d.push('C' + this.pt(a) + ' ' + this.pt(b) + ' ' + this.pt(p)); return this; };
+  Pen.prototype.A = function (r, sw, p) { this.d.push('A' + f(r * this.sc * this.sx) + ' ' + f(r * this.sc) + ' ' + f(this.rot * 180 / Math.PI) + ' 1 ' + sw + ' ' + this.pt(p)); return this; };
+  Pen.prototype.Z = function () { this.d.push('Z'); return this; };
+  Pen.prototype.out = function () { return this.d.join(''); };
+
+  function knot(x, y) { return 'M' + f(x) + ' ' + f(y - 1.5) + 'a1.5 1.5 0 1 0 0.1 0Z'; }
+
+  function outline(fam, x, y, pen) {
+    var c;
+    if (fam === 'lab') {
+      pen.M([x, y - R]).A(R, 1, [x, y + R]).A(R, 1, [x, y - R]).Z();
+    } else if (fam === 'den') {
+      c = y + R - RR;
+      pen.M([x, y - R]).C([x + 1, y - 4], [x + RR, c - 5], [x + RR, c]).A(RR, 1, [x - RR, c]).C([x - RR, c - 5], [x - 1, y - 4], [x, y - R]).Z();
+    } else if (fam === 'pal') {
+      c = y - R + RR;
+      pen.M([x, y + R]).C([x + 1, y + 4], [x + RR, c + 5], [x + RR, c]).A(RR, 0, [x - RR, c]).C([x - RR, c + 5], [x - 1, y + 4], [x, y + R]).Z();
+    } else {
+      pen.M([x, y - R]).L([x, y - 5.5]);
+      pen.M([x - VEL, y]).Q([x, y - 11], [x + VEL, y]).Q([x, y + 11], [x - VEL, y]).Z();
+      pen.M([x, y + 5.5]).L([x, y + R]);
+    }
+  }
+
+  // bir harf: [çizgi, dolgu, noktalar]
+  function glyph(ch, x, y) {
+    var rot = uni(-5, 5) * Math.PI / 180, sc = uni(0.95, 1.05);
+    if (!CUT.jitter) { rot = 0; sc = 1; }
+    var st = new Pen(x, y, rot, sc, SX), fl = new Pen(x, y, rot, sc, SX), dots = [];
+    if (CONS[ch]) {
+      var fam = CONS[ch][0], kind = CONS[ch][1];
+      outline(fam, x, y, kind === 'solid' ? fl : st);
+      var cy = y + FAM[fam][0];
+      if (kind === 'dot' || kind === 'whdot') dots.push([x, cy]);
+      if (kind === 'wh' || kind === 'whdot') {
+        var ex = x + FAM[fam][1];
+        st.M([ex + 3.2 / SX, cy]).L([ex + 8 / SX, cy - 0.8]);
+      }
+    } else if (ch === 'l') {
+      st.M([x, y - R]).C([x, y], [x + 3, y + 2], [x + 7, y + 2]).C([x + 13, y + 2], [x + 13, y - 8], [x + 7, y - 8]).C([x + 2, y - 8], [x, y], [x, y + R]);
+    } else if (ch === 'r') {
+      st.M([x, y - R]).L([x + 5, y - 4.5]).L([x - 5, y]).L([x + 5, y + 4.5]).L([x, y + R]);
+    } else if (ch === 'h') {
+      st = new Pen(x, y, 0, 1, SX);
+      st.M([x, y - R]).L([x, y - 5]).Q([x, y - 1.5], [x + 4.5, y - 2.5]);
+      st.M([x - 4.5, y + 2.5]).Q([x, y + 1.5], [x, y + 5]).L([x, y + R]);
+    }
+    return [st.out(), fl.out(), dots];
+  }
+
+  function vec(v) {
+    if (v == null) return [0, 7, false];
+    var low = LOW.indexOf(v) >= 0, dx = (low ? 19 : 11) * CUT.dx, dy = low ? 21 : 12;
+    if (FRONT.indexOf(v) >= 0) dx = -dx;
+    return [dx, dy, ROUND.indexOf(v) >= 0];
+  }
+
+  function thread(x1, y1, x2, y2, ring) {
+    var p = new Pen(), dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
+    if (ring) {
+      var sag = 0.34 * L, sg = dx > 0 ? 1 : -1;
+      p.M([x1, y1]).Q([(x1 + x2) / 2 + dy / L * sg * sag, (y1 + y2) / 2 - dx / L * sg * sag], [x2, y2]);
+    } else {
+      var w = uni(-1, 1) * 0.05 * L;
+      if (!CUT.wobble) w = 0;
+      p.M([x1, y1]).Q([(x1 + x2) / 2 - dy / L * w, (y1 + y2) / 2 + dx / L * w], [x2, y2]);
+    }
+    return p.out();
+  }
+
+  // harflerin ipteki yeri; önünde ünsüz olmayan her ünlü bir düğümle biter
+  function layout(word) {
+    var items = [], x = 0, y = 0, pend = null, started = false, bottom = 0;
+    function step(v, isKnot) {
+      var d = vec(v), bx = x, by = bottom;
+      if (isKnot) { x = bx + d[0]; y = by + d[1]; return [bx, by, x, y, d[2]]; }
+      x = bx + d[0]; y = by + d[1] + R; return [bx, by, x, y - R, d[2]];
+    }
+    for (var i = 0; i < word.length; i++) {
+      var ch = word[i];
+      if (VOW.indexOf(ch) >= 0) {
+        if (!started) { items.push(['knot', x, y, null]); started = true; bottom = y + 1.5; }
+        else if (pend !== null) { var th = step(pend, true); items.push(['knot', x, y, th]); bottom = y + 1.5; }
+        pend = ch;
+      } else {
+        if (!started) { items.push([ch, x, y, null]); started = true; }
+        else { var thc = step(pend, false); items.push([ch, x, y, thc]); }
+        bottom = y + R; pend = null;
+      }
+    }
+    if (pend !== null) {
+      var d = vec(pend), bx = x, by = bottom, ex = bx + d[0] * 0.8, ey = by + d[1] * 0.8;
+      items.push(['knot', ex, ey, [bx, by, ex, ey, d[2]]]);
+    }
+    return items;
+  }
+
+  // kelime sonu: düz püskül, nokta damla, virgül başsız püskül, soru kanca
+  function endMark(x, y, kind, F, Rd) {
+    var p = new Pen(x, y, 0, 1, SX).M([x, y]).L([x, y + 4]);
+    var head = new Pen(x, y, 0, 1, SX).M([x, y + 4]).C([x + 3, y + 6], [x + 2.6, y + 10.5], [x, y + 12]).C([x - 2.6, y + 10.5], [x - 3, y + 6], [x, y + 4]).Z().out();
+    if (kind === '.') { (Rd || F).push(head); return [p.out(), y + 12]; }
+    if (kind === ',') {
+      p.M([x, y + 4]).L([x, y + 7]);
+      [-3.2, 0, 3.2].forEach(function (dx) { p.M([x, y + 7]).Q([x + dx * 0.4, y + 11], [x + dx, y + 15]); });
+      return [p.out(), y + 15];
+    }
+    p.d.push(head);
+    if (kind === '?') { p.M([x, y + 12.5]).L([x, y + 15]).C([x, y + 21], [x + 7, y + 21], [x + 7, y + 16]); return [p.out(), y + 21]; }
+    [-3.2, 0, 3.2].forEach(function (dx) { p.M([x + dx * 0.3, y + 12.5]).Q([x + dx * 0.6, y + 16], [x + dx, y + 20]); });
+    return [p.out(), y + 20];
+  }
+
+  function splitPunct(w) {
+    var last = w[w.length - 1];
+    return '.,?'.indexOf(last) >= 0 ? [w.slice(0, -1), last] : [w, null];
+  }
+
+  function wordBox(w) {
+    if (/^\d+$/.test(w)) return [-10, 10];
+    var it = layout(splitPunct(w)[0]), mn = 1e9, mx = -1e9;
+    it.forEach(function (p) { mn = Math.min(mn, p[1]); mx = Math.max(mx, p[1]); });
+    return [mn - Math.max(R * SX, 9.5) - 3, mx + Math.max(R * SX, 9.5) + 10];
+  }
+
+  // bir kelimeyi (ox, çubuk) noktasından sarkıt; [çizgi, dolgu, noktalar, alt uç]
+  function wordInk(word, ox, rodY) {
+    var sp = splitPunct(word), items = layout(sp[0]), S = [], T = [], F = [], D = [], Rd = [];
+    var first = items[0], oy = rodY + 14 + (first[0] === 'knot' ? 2 : R);
+    T.push(new Pen().M([ox + first[1], rodY]).L([ox + first[1], oy + first[2] - (first[0] === 'knot' ? 2 : R)]).out());
+    items.forEach(function (it) {
+      var th = it[3];
+      if (th) T.push(thread(ox + th[0], oy + th[1], ox + th[2], oy + th[3], th[4]));
+      if (it[0] === 'knot') T.push(knot(ox + it[1], oy + it[2]));
+      else { var g = glyph(it[0], ox + it[1], oy + it[2]); S.push(g[0]); F.push(g[1]); D = D.concat(g[2]); }
+    });
+    var last = items[items.length - 1], by = oy + last[2] + (last[0] === 'knot' ? 1.5 : R);
+    var m = endMark(ox + last[1], by, sp[1], F, Rd);
+    T.push(m[0]);
+    return [S.join(''), F.join(''), D, m[1], Rd.join(''), T.join('')];
+  }
+
+  // sayı: düz ip; düğüm bir, çizgi beş, halka sıfır
+  function numberInk(num, x, rodY) {
+    var p = new Pen(), D = [], y = rodY + 14;
+    p.M([x, rodY]).L([x, y]);
+    for (var i = 0; i < num.length; i++) {
+      var d = +num[i];
+      if (i) { p.M([x, y]).L([x, y + 9]); y += 9; }
+      if (d === 0) {
+        p.M([x, y]).L([x, y + 2]).M([x, y + 2]).A(4, 1, [x, y + 10]).A(4, 1, [x, y + 2]).Z().M([x, y + 10]).L([x, y + 12]);
+        y += 12; continue;
+      }
+      p.M([x, y]).L([x, y + 3]); y += 3;
+      if (d >= 5) { p.M([x - 7, y + 1]).L([x + 7, y + 1]).M([x, y]).L([x, y + 5]); y += 5; }
+      for (var k = 0; k < d % 5; k++) { D.push([x, y + 4, 'e']); p.M([x, y]).L([x, y + 8]); y += 8; }
+      p.M([x, y]).L([x, y + 3]); y += 3;
+    }
+    return [p.out(), '', D, y, '', ''];
+  }
+
+  // geniş uçlu kalem: aynı mürekkebi 45 derece boyunca kaydırıp üst üste bas
+  function inkGroup(id, S, F, D, copies, hollow, sw, T) {
+    copies = copies || COPIES;
+    var o = '<g id="' + id + '" fill="none" stroke="currentColor" stroke-width="' + (sw || CUT.sw) + '" stroke-linecap="' + CUT.cap + '" stroke-linejoin="round"><path d="' + S + '"/>' +
+      (T ? '<path stroke-width="' + f(sw ? sw * CUT.tw / CUT.sw : CUT.tw) + '" stroke-linecap="round" d="' + T + '"/>' : '') +
+      (F ? '<path fill="currentColor" d="' + F + '"/>' : '') + '</g>';
+    for (var k = 0; k < copies; k++) {
+      var off = (k - (copies - 1) / 2) * NIB / (copies - 1) * 0.7071;
+      if (Math.abs(off) > 1e-6) o += '<use href="#' + id + '" transform="translate(' + f(off) + ' ' + f(-off) + ')"/>';
+    }
+    if (hollow) o += copies > 1 ? '<use href="#' + id + '" class="hol"/>' : '<path class="holp" fill="none" stroke-linecap="' + CUT.cap + '" stroke-width="' + f((sw || CUT.sw) * 0.42) + '" d="' + S + '"/>';
+    if (D.length) o += '<g fill="currentColor" stroke="none">' + D.map(function (t) {
+      return t[2] === 'e' ? '<ellipse cx="' + f(t[0]) + '" cy="' + f(t[1]) + '" rx="' + f(5 * Math.max(SX, 0.8)) + '" ry="2.9"/>' : '<circle cx="' + f(t[0]) + '" cy="' + f(t[1]) + '" r="' + CUT.dot + '"/>';
+    }).join('') + '</g>';
+    return o;
+  }
+
+  // Türkçe yazımı saçağın harflerine indir
+  function norm(s) {
+    return s.replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase()
+      .replace(/[âà]/g, 'a').replace(/[îì]/g, 'i').replace(/[ûù]/g, 'u')
+      .replace(/w/g, 'v').replace(/x/g, 'ks').replace(/q/g, 'k')
+      .replace(/[’'\-]/g, '');
+  }
+
+  var uid = 0;
+  function cassette(x0, x1, y, t) {
+    var cols = ['--b1', '--b2', '--b3', '--b4', '--b5', '--b6'], h = t / 6, o = '';
+    cols.forEach(function (c, i) { o += '<rect x="' + f(x0) + '" y="' + f(y - t / 2 + i * h) + '" width="' + f(x1 - x0) + '" height="' + f(h + 0.05) + '" fill="var(' + c + ')"/>'; });
+    return o;
+  }
+
+  // bir kelime grubunun mürekkebi; nokta damlası ayrı ve kırmızı basılır
+  function strandBody(g, hollow) {
+    var id = 'u' + (uid++), o = inkGroup(id, g.S.join(''), g.F.join(''), g.D, 0, hollow, 0, g.T.join(''));
+    var rd = g.Rd.join('');
+    if (rd) o += '<g class="dotc">' + inkGroup(id + 'r', '', rd, []) + '</g>';
+    return o;
+  }
+
+  /* bir paragraf: çubuklara dizili kelimeler. items: [{t, href, label, red, outline}]
+     aynı öğenin kelimeleri yakın, öğeler arası geniş */
+  function paragraph(items, width) {
+    var words = [];
+    items.forEach(function (it, i) {
+      norm(it.t).split(/\s+/).filter(Boolean).forEach(function (w, j) {
+        words.push({ w: w, it: it, i: i, first: j === 0 });
+      });
+    });
+    var rods = [], cur = [], x = 0;
+    words.forEach(function (wd) {
+      var b = wordBox(wd.w), wdt = b[1] - b[0], gap = cur.length ? (wd.first ? 26 : 8) : 0;
+      if (cur.length && x + gap + wdt > width) { rods.push(cur); cur = []; x = 0; gap = 0; }
+      wd.x = x + gap - b[0]; wd.b = b;
+      x += gap + wdt; cur.push(wd);
+    });
+    if (cur.length) rods.push(cur);
+
+    var out = '', y = 2, T = 4.8;
+    rods.forEach(function (rod) {
+      var rodY = y, bottom = rodY, groups = {}, order = [];
+      rod.forEach(function (wd) {
+        var r = /^\d+$/.test(wd.w) ? numberInk(wd.w, wd.x, rodY) : wordInk(wd.w, wd.x, rodY);
+        bottom = Math.max(bottom, r[3]);
+        var g = groups[wd.i];
+        if (!g) { g = groups[wd.i] = { it: wd.it, S: [], T: [], F: [], D: [], Rd: [], x0: 1e9, x1: -1e9 }; order.push(wd.i); }
+        g.S.push(r[0]); g.T.push(r[5]); g.F.push(r[1]); g.D = g.D.concat(r[2]); g.Rd.push(r[4]);
+        g.x0 = Math.min(g.x0, wd.x + wd.b[0]); g.x1 = Math.max(g.x1, wd.x + wd.b[1]);
+      });
+      var rodEnd = Math.max(width, rod[rod.length - 1].x + rod[rod.length - 1].b[1]);
+      out += cassette(0, rodEnd, rodY, T);
+      order.forEach(function (i) {
+        var g = groups[i], body = strandBody(g, g.it.outline);
+        var cls = g.it.red ? ' class="red"' : '';
+        if (g.it.href) {
+          var ext = /^https?:/.test(g.it.href);
+          out += '<a href="' + g.it.href + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + ' aria-label="' + (g.it.label || g.it.t) + '"' + cls + '>' +
+            '<rect x="' + f(g.x0) + '" y="' + f(rodY + 4) + '" width="' + f(g.x1 - g.x0) + '" height="' + f(bottom - rodY) + '" fill="transparent"/>' + body + '</a>';
+        } else {
+          out += '<g' + cls + '>' + body + '</g>';
+        }
+      });
+      y = bottom + 18;
+    });
+    return { svg: out, h: y - 18 };
+  }
+
+  /* bir sahnenin bloğu: sığan en büyük ölçeği ikili aramayla bul */
+  function block(paras, availW, availH, sMax) {
+    function build(s) {
+      seed = 7;
+      var Wu = availW / s, y = 0, svg = '';
+      paras.forEach(function (p, i) {
+        var m = p.m || 1, r = paragraph(p.items, Wu / m);
+        svg += '<g transform="translate(0 ' + f(y) + ') scale(' + m + ')">' + r.svg + '</g>';
+        y += r.h * m + (i < paras.length - 1 ? 22 : 0);
+      });
+      return { svg: svg, Wu: Wu, Hu: y, s: s };
+    }
+    var lo = 0.25, hi = sMax, best = build(lo);
+    for (var i = 0; i < 14; i++) {
+      var mid = (lo + hi) / 2, r = build(mid);
+      if (r.Hu * mid <= availH) { lo = mid; best = r; } else hi = mid;
+    }
+    return best;
+  }
+
+  /* katakananın yerini tutan dev, içi boş kelime: çubuksuz, tepeden sarkar */
+  function ghostWord(word, maxH, maxW) {
+    seed = hash(word);
+    word = norm(word);
+    var r = wordInk(word, 0, 0), b = wordBox(word);
+    var h = r[3] + 2, s = Math.min(maxH / h, maxW / (b[1] - b[0]));
+    var g = { S: [r[0]], T: [r[5]], F: [r[1]], D: r[2], Rd: [r[4]] };
+    return { w: (b[1] - b[0]) * s, html: '<svg width="' + f((b[1] - b[0]) * s) + '" height="' + f(h * s) + '" viewBox="' + f(b[0]) + ' 0 ' + f(b[1] - b[0]) + ' ' + f(h) + '">' + strandBody(g, true) + '</svg>' };
+  }
+
+  /* kaset şeridi sahnenin köşesinden döner (orijinaldeki çizginin dirseği) */
+  function bandL(vw, vh, side) {
+    var w = Math.max(3, Math.min(5, vw / 300)), x0 = side === 'left' ? w * 6 + 4 : vw - w * 6 - 4, yb = vh - w * 6 - 4, r0 = Math.min(90, vw * 0.08), o = '';
+    for (var i = 0; i < 6; i++) {
+      var off = (i + 0.5) * w, x = side === 'left' ? x0 - off : x0 + off, y = yb + off, r = r0 + off, d;
+      if (side === 'left') d = 'M' + f(x) + ' 0V' + f(y - r) + 'A' + f(r) + ' ' + f(r) + ' 0 0 0 ' + f(x + r) + ' ' + f(y) + 'H' + f(vw);
+      else d = 'M' + f(x) + ' 0V' + f(y - r) + 'A' + f(r) + ' ' + f(r) + ' 0 0 1 ' + f(x - r) + ' ' + f(y) + 'H0';
+      o += '<path d="' + d + '" fill="none" stroke="var(--b' + (6 - i) + ')" stroke-width="' + f(w + 0.3) + '"/>';
+    }
+    return '<svg class="band" width="' + vw + '" height="' + vh + '" aria-hidden="true">' + o + '</svg>';
+  }
+
+  /* ---------- sahneler ---------- */
+  var YT = 'https://youtube.com/buyulumahmut/';
+  var SCENES = [
+    { id: 'isim', tone: 'paper', align: 'end', ghost: 'serhat', sr: 'serhat gülaştı. your local annoying it guy.', paras: [
+      { m: 1.5, items: [{ t: 'serhat gülaştı.' }] },
+      { m: 0.62, items: [{ t: 'yor lokıl ınoying ayti gay.' }] } ] },
+    { id: 'tez', tone: 'paper', ghost: 'kendim', sr: 'Hazırı vardı. Yine de kendim yaptım. Bu sayfa o huyun dökümüdür.', paras: [
+      { m: 1.1, items: [{ t: 'hazırı vardı.', outline: true }, { t: 'yine de kendim yaptım.' }] },
+      { m: 0.55, items: [{ t: 'bu sayfa o huyun dökümüdür.' }] } ] },
+    { id: 'lab', tone: 'paper', sr: 'Laboratuvar: Maamut Brain, Maamut Launcher, Mosaic, KS Shell.', paras: [
+      { m: 0.5, items: [{ t: 'laboratuvar.', outline: true }] },
+      { m: 1, items: [
+        { t: 'maamut breyn.', href: '/brain', label: 'Maamut Brain' },
+        { t: 'maamut lançır.', href: '/launcher', label: 'Maamut Launcher' },
+        { t: 'mozeyik.', href: '/launcher', label: 'Mosaic' },
+        { t: 'keyes şel.', href: '/ks-shell', label: 'KS Shell' } ] } ] },
+    { id: 'lab-devam', tone: 'ink', band: 'left', sr: 'Laboratuvar, devam: Katakana Supergraphics, DIL, Büyülü Radyo, Mahou Shoutengai.', paras: [
+      { m: 1, items: [
+        { t: 'katakana süpergrafiks.' }, { t: 'dil.' }, { t: 'büyülü radyo.' },
+        { t: 'mahou şoutengay.', href: '/sokak', label: 'Mahou Shoutengai' } ] } ] },
+    { id: 'motto', tone: 'disc', sr: 'İyi bir sistem senden bir şey istemez.', paras: [
+      { m: 1.2, items: [{ t: 'iyi bir sistem senden bir şey istemez.' }] } ] },
+    { id: 'mesai', tone: 'split', sr: 'Gündüz: sistem mühendisi. Gece: yine sistem mühendisi.', halves: [
+      { tone: 'paper', ghost: 'gündüz', paras: [{ m: 1, items: [{ t: 'sistem mühendisi.' }] }] },
+      { tone: 'ink', ghost: 'gece', paras: [{ m: 1, items: [{ t: 'yine sistem mühendisi.' }] }] } ] },
+    { id: 'mesai-disi', tone: 'ink', band: 'right', ghost: 'anime', sr: '15 yıldır anime izliyorum. mahmut the magical.', paras: [
+      { m: 1.15, items: [{ t: '15 yıldır anime izliyorum.' }] },
+      { m: 0.7, items: [{ t: 'mahmut dı mecikıl.', href: YT, label: 'mahmut the magical, YouTube' }] } ] },
+    { id: 'kanallar', tone: 'paper', sr: 'Kanallar: yazılar, kod, video, ben kimim, posta.', paras: [
+      { m: 1.1, items: [
+        { t: 'yazılar.', href: '/blog/', label: 'yazılar, blog' },
+        { t: 'kod.', href: 'https://git.serhatgulasti.com/serhatgulasti', label: 'kod, git' },
+        { t: 'video.', href: YT, label: 'video, YouTube' },
+        { t: 'ben kimim?', href: 'https://www.linkedin.com/in/serhatgulasti/', label: 'ben kimim? LinkedIn' },
+        { t: 'posta.', href: 'mailto:hi@serhatgulasti.com', label: 'posta, hi@serhatgulasti.com' } ] } ] },
+    { id: 'son', tone: 'paper', sr: 'İp bir isimdi: serhat.', paras: [
+      { m: 1.2, items: [{ t: 'ip bir isimdi.' }] },
+      { m: 1.6, items: [{ t: 'serhat', red: true }] } ] }
+  ];
+
+  var scenesEl = document.getElementById('scenes');
+  SCENES.forEach(function (sc, i) {
+    var el = document.createElement('section');
+    el.className = 'scene t-' + sc.tone + (sc.align === 'end' ? ' a-end' : '') + (sc.band ? ' b-' + sc.band : '');
+    el.id = sc.id;
+    el.setAttribute('aria-label', String(i + 1).padStart(2, '0') + ' / 09');
+    var inner = sc.halves
+      ? '<div class="split">' + sc.halves.map(function (h) { return '<div class="half t-' + h.tone + '"><div class="gw" aria-hidden="true"></div><div class="blk"></div></div>'; }).join('') + '</div>'
+      : '<div class="gw" aria-hidden="true"></div><div class="blk"></div>';
+    el.innerHTML = (sc.tone === 'disc' ? '<div class="disc" aria-hidden="true"></div>' : '') +
+      '<svg class="ip" aria-hidden="true"><use href="#ipmacro"/></svg><div class="deco" aria-hidden="true"></div>' +
+      '<div class="num" aria-hidden="true"></div><p class="sr">' + sc.sr + '</p>' + inner;
+    scenesEl.appendChild(el);
+    sc.el = el;
+  });
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function fill(box, paras, availW, availH, sMax) {
+    var b = block(paras, availW, availH, sMax);
+    box.innerHTML = '<svg role="img" aria-hidden="true" width="' + f(b.Wu * b.s) + '" height="' + f(b.Hu * b.s) + '" viewBox="0 -2 ' + f(b.Wu) + ' ' + f(b.Hu + 4) + '">' + b.svg + '</svg>';
+  }
+
+  function render() {
+    uid = 0;
+    var vw = document.documentElement.clientWidth, vh = window.innerHeight, narrow = vw < 720;
+    var cs = getComputedStyle(SCENES[0].el), padPx = parseFloat(cs.paddingLeft) || 24, topPx = parseFloat(cs.paddingTop) || 90;
+    var sMax = narrow ? 3 : Math.min(5.5, vh / 150);
+
+    drawThread(vw, vh);
+
+    SCENES.forEach(function (sc, i) {
+      var el = sc.el, bandW = sc.band ? Math.max(3, Math.min(5, vw / 300)) * 6 + 24 : 0;
+      el.querySelector('.ip').setAttribute('viewBox', '0 ' + f(i * vh) + ' ' + vw + ' ' + vh);
+      el.querySelector('.deco').innerHTML = sc.band ? bandL(vw, vh, sc.band) : '';
+
+      if (sc.halves) {
+        var halves = el.querySelectorAll('.half');
+        sc.halves.forEach(function (h, k) {
+          var hb = halves[k], hw = narrow ? vw : vw / 2, hh = narrow ? vh / 2 : vh;
+          var aw = hw - padPx * 2, ah = hh - (narrow ? (k ? padPx * 1.6 : topPx) : topPx) - padPx * (narrow ? 0.6 : 1);
+          var g = h.ghost ? ghostWord(h.ghost, hh * 0.8, hw * (narrow ? 0.4 : 0.3)) : { w: 0, html: '' };
+          hb.querySelector('.gw').innerHTML = g.html;
+          fill(hb.querySelector('.blk'), h.paras, aw - (narrow ? 0 : g.w + 16), ah, sMax);
+        });
+      } else {
+        var aw = vw - padPx * 2 - bandW, ah = vh - topPx - padPx;
+        if (sc.tone === 'disc') {
+          // metin dairenin içinde kalsın: koyu modda dairenin dışı yazıyla aynı renk
+          var D = narrow ? Math.min(vw * 1.55, vh * 0.92) : Math.min(vw * 0.94, vh * 1.2);
+          el.querySelector('.disc').style.width = f(D) + 'px';
+          aw = Math.min(aw, D * (narrow ? 0.6 : 0.66)); ah = Math.min(ah, D * 0.62);
+        }
+        var gw = el.querySelector('.gw');
+        var g = sc.ghost ? ghostWord(sc.ghost, vh * 0.84, vw * (narrow ? 0.5 : 0.24)) : { w: 0, html: '' };
+        gw.innerHTML = g.html;
+        fill(el.querySelector('.blk'), sc.paras, aw - (narrow ? 0 : g.w + 24), ah, sMax);
+      }
+
+      seed = 3;
+      var n = numberInk(pad2(i + 1), 12, 0), ns = narrow ? 0.85 : 1.2;
+      el.querySelector('.num').innerHTML = '<svg width="' + f(24 * ns) + '" height="' + f((n[3] + 4) * ns) + '" viewBox="0 0 24 ' + f(n[3] + 4) + '">' + inkGroup('n' + i, n[0], '', n[2]) + '</svg>';
+    });
+    toneLang();
+  }
+
+  /* ---------- arkadaki ip ----------
+     Sayfa boyunca inen dev ip, "serhat" kelimesinin ta kendisi: harfleri sahnelere dağıtılmış.
+     Her sahne aynı ipin kendi dilimini kendi renginde gösterir. Son sahnede kelime küçük ve kırmızı. */
+  function drawThread(vw, vh) {
+    var k = Math.min(vh / 34, vw / 22);
+    seed = 11;
+    var items = layout('serhat'), glyphs = items.filter(function (it) { return it[0] !== 'knot'; });
+    var slots = [0.55, 2.6, 4.7, 6.8];
+    var xs = glyphs.map(function (g) { return g[1]; }), mid = (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2;
+    var cx = vw * (vw < 720 ? 0.6 : 0.62) / k, S = [], T = [], F = [], D = [], prev = null;
+    glyphs.forEach(function (g, i) {
+      var x = cx + (g[1] - mid), y = slots[i] * vh / k;
+      if (!prev) T.push(new Pen().M([x, 0]).L([x, y - R]).out());
+      else T.push(thread(prev[0], prev[1] + R, x, y - R, false));
+      var gl = glyph(g[0], x, y);
+      S.push(gl[0]); F.push(gl[1]); D = D.concat(gl[2]);
+      prev = [x, y];
+    });
+    // son harften sonra ip düz iner; püskül 9. sahnenin ortasında, "ip bir isimdi" ile aynı karede
+    var tasselTop = (SCENES.length - 0.16) * vh / k - 20;
+    T.push(new Pen().M([prev[0], prev[1] + R]).L([prev[0], tasselTop]).out());
+    var m = endMark(prev[0], tasselTop, null, F);
+    T.push(m[0]);
+    // arka plan için 3 kalın katman yeter; 31 kopya telefonda kaydırmayı yoruyordu
+    document.getElementById('defs').innerHTML = '<defs><g id="ipmacro" transform="scale(' + f(k) + ')">' + inkGroup('ip', S.join(''), F.join(''), D, CUT.copies > 1 ? 3 : 1, false, CUT.copies > 1 ? 2.9 : CUT.sw, T.join('')) + '</g></defs>';
+  }
+
+  /* dil düğmesi altındaki sahnenin rengine uysun */
+  var langEl = document.getElementById('lang');
+  function toneLang() {
+    var vh = window.innerHeight, i = Math.max(0, Math.min(SCENES.length - 1, Math.round(window.scrollY / vh))), sc = SCENES[i];
+    var tone = sc.halves ? (document.documentElement.clientWidth < 720 ? sc.halves[0].tone : sc.halves[1].tone) : sc.tone;
+    langEl.dataset.tone = tone === 'ink' ? 'ink' : 'paper';
+  }
+  window.addEventListener('scroll', toneLang, { passive: true });
+
+  var t = 0, lastW = 0;
+  function onResize() {
+    var w = document.documentElement.clientWidth;
+    if (w === lastW && t) return;
+    clearTimeout(t); t = setTimeout(function () { lastW = w; render(); }, 120);
+  }
+  render(); lastW = document.documentElement.clientWidth; t = 1;
+  window.addEventListener('resize', onResize);
+})();
+</script>
+</body>
+</html>

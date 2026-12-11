@@ -173,6 +173,9 @@ h1,h2,h3,p{margin:0}
 #hud[data-tone="ink"]{--hfg:var(--paper)}
 #hud[data-tone="red"]{--hfg:#141210}
 #here{font:500 11px/1.2 var(--f-mono);letter-spacing:.18em}
+#lang{font:500 11px/1.2 var(--f-mono);letter-spacing:.18em}
+#lang a{color:inherit;text-decoration:none;opacity:.55}
+#lang a:hover,#lang a:focus-visible{opacity:1;color:var(--ac,var(--red-t))}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #grain{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:.55;background-size:128px 128px}
 
@@ -227,6 +230,7 @@ h1,h2,h3,p{margin:0}
     </nav>
     <div id="here" aria-hidden="true">01 / 09</div>
     <div id="here-sr" class="sr" aria-live="polite"></div>
+    <nav id="lang" aria-label="Dil"><span aria-current="page">TR</span> · <a href="/yk" hreflang="tr">YK</a></nav>
   </div>
 
   <main id="world">
