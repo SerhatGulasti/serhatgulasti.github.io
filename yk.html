@@ -31,13 +31,13 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-snap-type:y proximity;background:var(--paper)}
+html{scroll-snap-type:y mandatory;background:var(--paper)}
 body{margin:0;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
 ::selection{background:var(--red);color:#f1ebdf}
 :focus-visible{outline:2px solid var(--red-t);outline-offset:6px}
 #page{position:relative}
 #defs{position:absolute;width:0;height:0;overflow:hidden}
-.scene{contain:paint;--bg:var(--paper);--fg:var(--ink);--dot:var(--red);position:relative;overflow:hidden;height:100vh;height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--pad) + 72px) var(--pad) var(--pad);background:var(--bg);color:var(--fg)}
+.scene{contain:paint;scroll-snap-stop:always;--bg:var(--paper);--fg:var(--ink);--dot:var(--red);position:relative;overflow:hidden;height:100vh;height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--pad) + 72px) var(--pad) var(--pad);background:var(--bg);color:var(--fg)}
 .t-ink,.half.t-ink{--bg:var(--ink);--fg:var(--paper)}
 .half.t-paper{--bg:var(--paper);--fg:var(--ink)}
 .t-disc{--fg:#141210;--dot:#f1ebdf}
